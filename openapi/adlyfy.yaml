@@ -72,14 +72,12 @@ paths:
           in: header
           description: ""
           required: false
-          example: "{{api-key}}"
           schema:
             type: string
         - name: Authorization
           in: header
           description: ""
           required: false
-          example: Bearer {{user-token}}
           schema:
             type: string
       requestBody:
@@ -1814,14 +1812,12 @@ paths:
           in: header
           description: ""
           required: false
-          example: "{{api-key}}"
           schema:
             type: string
         - name: Authorization
           in: header
           description: ""
           required: false
-          example: Bearer {{user-token}}
           schema:
             type: string
       requestBody:
@@ -2101,14 +2097,12 @@ paths:
           description: Tenant API key used to resolve the tenant before external-user
             authorization.
           required: true
-          example: "{{api-key}}"
           schema:
             type: string
         - name: Authorization
           in: header
           description: ""
           required: false
-          example: Bearer {{user-token}}
           schema:
             type: string
       requestBody:
@@ -2181,14 +2175,12 @@ paths:
           description: Tenant API key used to resolve the tenant before external-user
             authorization.
           required: true
-          example: "{{api-key}}"
           schema:
             type: string
         - name: Authorization
           in: header
           description: ""
           required: false
-          example: Bearer {{user-token}}
           schema:
             type: string
       responses:
@@ -4686,14 +4678,12 @@ paths:
           description: Tenant API key used to resolve the tenant before external-user
             authorization.
           required: true
-          example: "{{api-key}}"
           schema:
             type: string
         - name: Authorization
           in: header
           description: ""
           required: false
-          example: Bearer {{user-token}}
           schema:
             type: string
       responses:
@@ -4919,14 +4909,12 @@ paths:
           description: Tenant API key used to resolve the tenant before external-user
             authorization.
           required: true
-          example: "{{api-key}}"
           schema:
             type: string
         - name: Authorization
           in: header
           description: ""
           required: false
-          example: Bearer {{user-token}}
           schema:
             type: string
       responses:
@@ -5641,7 +5629,6 @@ paths:
           in: query
           description: Ad account identifier used to scope the Meta insights query.
           required: true
-          example: "{{meta-ad-account-id}}"
           schema:
             type: string
             examples:
@@ -5776,14 +5763,12 @@ paths:
           description: Tenant API key used to resolve the tenant before external-user
             authorization.
           required: true
-          example: "{{api-key}}"
           schema:
             type: string
         - name: Authorization
           in: header
           description: ""
           required: false
-          example: Bearer {{user-token}}
           schema:
             type: string
       responses:

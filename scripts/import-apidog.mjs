@@ -76,6 +76,10 @@ for (const { file, doc } of pages) {
 // one tag per operation so each operation appears once in the sidebar.
 for (const item of Object.values(paths)) for (const op of Object.values(item)) if (op.tags) op.tags = [op.tags[0].split("/").pop().trim()];
 
+// Apidog's "{{api-key}}" style placeholders would prefill the playground fields: drop them.
+for (const item of Object.values(paths)) for (const op of Object.values(item))
+  for (const prm of op.parameters ?? []) if (typeof prm.example === 'string' && prm.example.includes('{{')) delete prm.example;
+
 // Operations without an operationId get one from their summary, so their pages get short URLs
 // ("Activate adAccount" -> activateAdAccount) instead of the path plus the method.
 for (const item of Object.values(paths)) for (const op of Object.values(item)) if (!op.operationId && op.summary) {
