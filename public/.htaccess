@@ -1,0 +1,19 @@
+# Static export from Next.js: /docs/quick-start is served from docs/quick-start.html.
+Options -MultiViews
+DirectorySlash Off
+RewriteEngine On
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+# Markdown copy of each page for agents: /docs/x.md is out/llms.mdx/docs/x.md.
+RewriteRule ^(docs(/.*)?)\.md$ /llms.mdx/$1.md [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ $1.html [L]
+ErrorDocument 404 /404.html
+<IfModule mod_mime.c>
+  AddType text/plain .txt .md .mdx
+  AddCharset utf-8 .txt .md .mdx .html
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
