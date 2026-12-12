@@ -1,0 +1,146 @@
+# Docs
+
+- [Introduction](/llms.mdx/docs.md)
+- [Quick Start](/llms.mdx/docs/quick-start.md)
+- [Concepts](/llms.mdx/docs/concepts.md)
+
+- **Guides**
+- [Developer apps](/llms.mdx/docs/developer-apps.md)
+- [Authentication](/llms.mdx/docs/authentication.md)
+- [Connect an ad account](/llms.mdx/docs/connect-ad-accounts.md)
+- [Errors and limits](/llms.mdx/docs/errors.md)
+- [Pagination](/llms.mdx/docs/pagination.md)
+
+- **Recipes**
+- [Meta insights](/llms.mdx/docs/recipes/meta-insights.md)
+- [Google Ads insights](/llms.mdx/docs/recipes/google-ads-insights.md)
+- [TikTok insights](/llms.mdx/docs/recipes/tiktok-insights.md)
+
+- **Reference**
+- API reference
+  - [API reference](/llms.mdx/docs/api.md)
+
+  - **Ads Platform Connection**
+  - [Activate adAccount](/llms.mdx/docs/api/ads-platform-connection/activateAdAccount.md): Makes a discovered ad account usable for the authenticated external user. Only active accounts can broker tokens or return insights. Idempotent — re-activating an already-active account returns 200 with alreadyActive: true.
+
+Plan limits are enforced here. On the Free plan, only 1 ad account may be active per platform (Meta, Google and TikTok each get an independent slot). Activating a second account on a platform that already has an active one returns 402 with error.code = "PLAN_LIMIT", carrying an upgrade / contact-us link in error.upgrade.url and error.contactUrl. Deactivating an account frees its platform slot.
+  - [Check connection status](/llms.mdx/docs/api/ads-platform-connection/ConnectionsController_isConnected.md): Returns whether the authenticated external user currently has a usable provider connection for each linked ad account.
+  - [Deactivate adAccount](/llms.mdx/docs/api/ads-platform-connection/deactivateAdAccount.md): Stops an ad account from being usable. The link and the account record are preserved — re-activation restores them. Idempotent — deactivating an already-inactive account returns 200 with alreadyInactive: true.
+
+On the Free plan, deactivating an account frees that platform's active-account slot (so you can activate a different account on the same platform).
+  - [Get all external-user connections](/llms.mdx/docs/api/ads-platform-connection/ConnectionsController_getAllConnections.md)
+  - [Generate OAuth authorization URL](/llms.mdx/docs/api/ads-platform-connection/ConnectionsController_create.md): Creates the provider-specific authorization URL for a new connection owned by the authenticated external user.
+  - [Read Meta ad account insights through the connection surface](/llms.mdx/docs/api/ads-platform-connection/ConnectionsController_getInsights.md): Fetches Meta insights for a linked ad account by using the connection resolved for the authenticated external user.
+  - [Remove a connection by ads account ID](/llms.mdx/docs/api/ads-platform-connection/ConnectionsController_removeConnection.md): Disconnects the provider connection associated with the specified ad account for the authenticated external user.
+  - [Revoke a connection by connection ID](/llms.mdx/docs/api/ads-platform-connection/ConnectionsController_cascadeDelete.md): Revokes the specified connection record directly by its connection identifier.
+
+  - **Meta - Campaigns**
+  - [Create a lead campaign](/llms.mdx/docs/api/meta-campaigns/MetaController_createLeadCampaign.md): Creates a Meta lead generation campaign.
+  - [Create a sales campaign](/llms.mdx/docs/api/meta-campaigns/MetaController_createSalesCampaign.md): Creates a Meta sales campaign.
+  - [Create a traffic campaign](/llms.mdx/docs/api/meta-campaigns/MetaController_createTrafficCampaign.md): Creates a Meta traffic campaign.
+  - [Create an awareness campaign](/llms.mdx/docs/api/meta-campaigns/MetaController_createAwarenessCampaign.md): Creates a Meta awareness campaign.
+  - [Create an engagement campaign](/llms.mdx/docs/api/meta-campaigns/MetaController_createEngagementCampaign.md): Creates a Meta engagement campaign.
+  - [Get Meta campaign details](/llms.mdx/docs/api/meta-campaigns/MetaController_getCampaignById.md): Returns details for the requested Meta campaign.
+  - [List ads for a Meta campaign](/llms.mdx/docs/api/meta-campaigns/MetaController_getAdsForCampaign.md): Returns ads that belong to the requested Meta campaign.
+  - [List Meta campaigns](/llms.mdx/docs/api/meta-campaigns/MetaController_listCampaigns.md): Returns campaigns visible to the requested ad account and external-user context.
+  - [Update Meta campaign status](/llms.mdx/docs/api/meta-campaigns/MetaController_updatateCampaignStatus.md): Updates the delivery status of the requested Meta campaign.
+
+  - **Meta - Audiences & Targeting**
+  - [Create a lookalike audience](/llms.mdx/docs/api/meta-audiences-targeting/MetaController_createLookAlikeAudience.md): Creates a Meta lookalike audience from the requested source audience or page fans.
+  - [Estimate audience size](/llms.mdx/docs/api/meta-audiences-targeting/MetaController_estimateAudienceSize.md): Executes the current audience size estimation flow using the supplied targeting payload. This route currently accepts a body on a GET request because that is how the runtime is implemented.
+  - [List custom audiences](/llms.mdx/docs/api/meta-audiences-targeting/MetaController_getCustomAudience.md): Returns custom Meta audiences for the requested ad account.
+  - [List saved audiences](/llms.mdx/docs/api/meta-audiences-targeting/MetaController_getSavedAudience.md): Returns saved Meta audiences for the requested ad account.
+  - [Search Meta targeting options](/llms.mdx/docs/api/meta-audiences-targeting/MetaController_searchTargeting.md): Searches targeting entities supported by the Meta Marketing API.
+
+  - **Meta - Pixels & Conversions**
+  - [List Meta custom conversions](/llms.mdx/docs/api/meta-pixels-conversions/MetaController_listCustomConversions.md): Returns custom conversions visible to the requested ad account and external-user context.
+  - [Create a Meta custom conversion](/llms.mdx/docs/api/meta-pixels-conversions/MetaController_createCustomConversion.md): Creates a custom conversion for the requested Meta ad account.
+  - [List Meta pixels](/llms.mdx/docs/api/meta-pixels-conversions/MetaController_getPixels.md): Returns pixels linked to the requested Meta ad account.
+  - [Create a Meta pixel](/llms.mdx/docs/api/meta-pixels-conversions/MetaController_createPixel.md): Creates a Meta pixel for the requested ad account.
+  - [Get Meta custom conversion details](/llms.mdx/docs/api/meta-pixels-conversions/MetaController_getCustomConversionById.md): Returns details for the requested Meta custom conversion.
+  - [Get Meta dataset quality](/llms.mdx/docs/api/meta-pixels-conversions/MetaController_getDataSetQuality.md): Returns dataset quality information for the requested Meta pixel.
+  - [Get Meta pixel details](/llms.mdx/docs/api/meta-pixels-conversions/MetaController_getPixelById.md): Returns metadata for the requested Meta pixel.
+  - [Get Meta pixel stats](/llms.mdx/docs/api/meta-pixels-conversions/MetaController_getPixelStats.md): Returns event and aggregation statistics for the requested Meta pixel.
+
+  - **Meta - Lead Forms**
+  - [List Meta lead forms](/llms.mdx/docs/api/meta-lead-forms/MetaController_getLeadForms.md): Returns lead forms for the requested Meta page.
+  - [Create a Meta lead form](/llms.mdx/docs/api/meta-lead-forms/MetaController_createLeadForm.md): Creates a lead form for the requested Meta ad account.
+
+  - **TikTok - Smart+ Ads**
+  - [Create a TikTok Smart+ ad](/llms.mdx/docs/api/tiktok-smart-ads/TiktokController_createSmartPlusAd.md): Creates an Upgraded Smart+ ad. The `body` is forwarded verbatim to TikTok.
+  - [Read TikTok Smart+ ad review information](/llms.mdx/docs/api/tiktok-smart-ads/TiktokController_readSmartPlusAdReviewInfo.md): Returns creative review information for Smart+ ads. `smart_plus_ad_ids` is forwarded verbatim to TikTok.
+  - [Read TikTok Smart+ ads](/llms.mdx/docs/api/tiktok-smart-ads/TiktokController_getSmartPlusAds.md): Reads TikTok Upgraded Smart+ ads for a validated ad account owned by the authenticated external user. The `filtering` object may include `smart_plus_ad_ids` and is forwarded verbatim to TikTok.
+  - [Submit an appeal for a TikTok Smart+ ad](/llms.mdx/docs/api/tiktok-smart-ads/TiktokController_appealSmartPlusAd.md): Submits an appeal for a rejected Smart+ ad. The `body` is forwarded verbatim to TikTok.
+  - [Update a TikTok Smart+ ad](/llms.mdx/docs/api/tiktok-smart-ads/TiktokController_updateSmartPlusAd.md): Updates an Upgraded Smart+ ad. The `body` must include the `smart_plus_ad_id` of the ad to update.
+  - [Update TikTok Smart+ ad material status](/llms.mdx/docs/api/tiktok-smart-ads/TiktokController_updateSmartPlusAdMaterialStatus.md): Updates the status of creative materials attached to a Smart+ ad. The `body` is forwarded verbatim to TikTok.
+  - [Update TikTok Smart+ ad status](/llms.mdx/docs/api/tiktok-smart-ads/TiktokController_updateSmartPlusAdStatus.md): Changes the status of one or more Smart+ ads. The ad-level ID field is named `smart_plus_ad_ids` per TikTok's vocabulary.
+
+  - **TikTok - Smart+ Ad Groups**
+  - [Create a TikTok Smart+ ad group](/llms.mdx/docs/api/tiktok-smart-ad-groups/TiktokController_createSmartPlusAdgroup.md): Creates an Upgraded Smart+ ad group. The `body` is forwarded verbatim to TikTok.
+  - [Read TikTok Smart+ ad groups](/llms.mdx/docs/api/tiktok-smart-ad-groups/TiktokController_getSmartPlusAdgroups.md): Reads TikTok Upgraded Smart+ ad groups for a validated ad account owned by the authenticated external user. Filters supplied in the `filtering` object are forwarded verbatim to TikTok.
+  - [Update a TikTok Smart+ ad group](/llms.mdx/docs/api/tiktok-smart-ad-groups/TiktokController_updateSmartPlusAdgroup.md): Updates an Upgraded Smart+ ad group. The `body` must include the `adgroup_id` of the ad group to update.
+  - [Update TikTok Smart+ ad group status](/llms.mdx/docs/api/tiktok-smart-ad-groups/TiktokController_updateSmartPlusAdgroupStatus.md): Changes the status of one or more Smart+ ad groups.
+
+  - **TikTok - Smart+ Campaigns**
+  - [Create a TikTok Smart+ campaign](/llms.mdx/docs/api/tiktok-smart-campaigns/TiktokController_createSmartPlusCampaign.md): Creates an Upgraded Smart+ campaign for a validated ad account owned by the authenticated external user. The `body` is forwarded verbatim to TikTok.
+  - [Read TikTok Smart+ campaigns](/llms.mdx/docs/api/tiktok-smart-campaigns/TiktokController_getSmartPlusCampaigns.md): Reads TikTok Upgraded Smart+ campaigns across all Smart+ product families for a validated ad account owned by the authenticated external user. Filters supplied in the `filtering` object are forwarded verbatim to TikTok.
+  - [Update a TikTok Smart+ campaign](/llms.mdx/docs/api/tiktok-smart-campaigns/TiktokController_updateSmartPlusCampaign.md): Updates an Upgraded Smart+ campaign. The `body` must include the `campaign_id` of the campaign to update.
+  - [Update TikTok Smart+ campaign status](/llms.mdx/docs/api/tiktok-smart-campaigns/TiktokController_updateSmartPlusCampaignStatus.md): Changes the status (e.g. ENABLE / DISABLE / DELETE) of one or more Smart+ campaigns.
+
+  - **Authorization**
+  - [Create New External User Token](/llms.mdx/docs/api/authorization/AuthController_generateToken.md): Creates or resolves the tenant-scoped external user identified by `externalUserId` and returns JWT tokens for platform operations.
+  - [Refresh External User Token](/llms.mdx/docs/api/authorization/AuthController_refreshToken.md): Validates the current bearer token and returns a new short-lived external-user access token.
+
+  - **TikTok - Assets**
+  - [Create TikTok assets](/llms.mdx/docs/api/tiktok-assets/TiktokController_createAd.md): Creates TikTok campaigns, ad groups, or ads for a validated ad account owned by the authenticated external user. Request item shape depends on level, and additional conditional validation rules are enforced server-side.
+  - [Read TikTok assets](/llms.mdx/docs/api/tiktok-assets/TiktokController_getAssets.md): Reads TikTok entities for a validated ad account owned by the authenticated external user.
+  - [Update TikTok asset status](/llms.mdx/docs/api/tiktok-assets/TiktokController_updateAssetStatus.md): Updates the status of one or more TikTok entities for a validated ad account owned by the authenticated external user.
+
+  - **Google**
+  - [Execute a Google GAQL query](/llms.mdx/docs/api/google/GoogleController_getGaql.md): Executes a raw or structured Google Ads Query Language request for a validated ad account owned by the authenticated external user.
+  - [Import a Google ad account](/llms.mdx/docs/api/google/GoogleController_import.md): Validates ownership of the Google ad account and triggers the import flow for the authenticated external user.
+  - [List accessible Google ad accounts](/llms.mdx/docs/api/google/GoogleController_getAdAccounts.md): Returns the Google ad accounts accessible through the authenticated external user connection.
+  - [Read Google assets](/llms.mdx/docs/api/google/GoogleController_getAssets.md): Reads Google entities and reporting assets for a validated ad account owned by the authenticated external user.
+  - [Read Google insights](/llms.mdx/docs/api/google/GoogleController_getInsights.md): Runs the Google insights query for a validated ad account owned by the authenticated external user.
+
+  - **Meta - Ad Accounts & Business**
+  - [Get Meta ad account details](/llms.mdx/docs/api/meta-ad-accounts-business/MetaController_getAdAccountDetails.md): Returns detailed metadata for the requested Meta ad account.
+  - [Get Meta business details](/llms.mdx/docs/api/meta-ad-accounts-business/MetaController_getBusinessDetails.md): Returns detailed metadata for the requested Meta business.
+  - [Import Meta ad account data](/llms.mdx/docs/api/meta-ad-accounts-business/MetaController_importAdAccountData.md): Triggers the Meta import flow for the requested ad account after validating external-user ownership.
+  - [List business-owned ad accounts](/llms.mdx/docs/api/meta-ad-accounts-business/MetaController_listBusinessAdAccounts.md): Returns the ad accounts owned by the requested Meta business.
+  - [List business product catalogs](/llms.mdx/docs/api/meta-ad-accounts-business/MetaController_listBusinessProductCatalogs.md): Returns product catalogs owned by the requested Meta business.
+  - [List Meta ad accounts](/llms.mdx/docs/api/meta-ad-accounts-business/MetaController_listAdAccounts.md): Returns the Meta ad accounts available to the current connection context.
+  - [List Meta businesses](/llms.mdx/docs/api/meta-ad-accounts-business/MetaController_listBusinesses.md): Returns Meta businesses visible to the current connection context.
+  - [List Meta pages for an ad account](/llms.mdx/docs/api/meta-ad-accounts-business/MetaController_getAdAccountPagess.md): Returns pages accessible from the requested Meta ad account.
+
+  - **Meta - Ad Creatives**
+  - [Get Meta ad creative details](/llms.mdx/docs/api/meta-ad-creatives/MetaController_getAdcreativeById.md): Returns details for the requested Meta ad creative.
+  - [List Meta ad creatives](/llms.mdx/docs/api/meta-ad-creatives/MetaController_listAdCreatives.md): Returns ad creatives visible to the requested ad account and external-user context.
+  - [Preview a Meta ad creative](/llms.mdx/docs/api/meta-ad-creatives/MetaController_getAdcreativePreview.md): Generates a preview for the requested Meta ad creative. This route currently accepts a body on a GET request because that is how the runtime is implemented.
+
+  - **Meta - Ads**
+  - [Get Meta ad details](/llms.mdx/docs/api/meta-ads/MetaController_getAdById.md): Returns details for the requested Meta ad.
+  - [List Meta ads](/llms.mdx/docs/api/meta-ads/MetaController_listAds.md): Returns ads visible to the requested ad account and external-user context.
+  - [Update Meta ad status](/llms.mdx/docs/api/meta-ads/MetaController_updateAdStatus.md): Updates the delivery status of the requested Meta ad.
+
+  - **Meta - Ad Sets**
+  - [Get Meta ad set details](/llms.mdx/docs/api/meta-ad-sets/MetaController_getAdsetById.md): Returns details for the requested Meta ad set.
+  - [List ads for a Meta ad set](/llms.mdx/docs/api/meta-ad-sets/MetaController_getAdsForAdset.md): Returns ads that belong to the requested Meta ad set.
+  - [List Meta ad sets](/llms.mdx/docs/api/meta-ad-sets/MetaController_listAdsets.md): Returns ad sets visible to the requested ad account and external-user context.
+  - [Update Meta ad set status](/llms.mdx/docs/api/meta-ad-sets/MetaController_updateAdsetStatus.md): Updates the delivery status of the requested Meta ad set.
+
+  - **TikTok - Account & Import**
+  - [Import a TikTok ad account](/llms.mdx/docs/api/tiktok-account-import/TiktokController_import.md): Validates ownership of the TikTok ad account and triggers the import flow for the authenticated external user.
+
+  - **Meta - Insights**
+  - [Read Meta insights](/llms.mdx/docs/api/meta-insights/MetaController_getInsights.md): Runs the Meta insights query for the requested ad account and external-user context.
+
+  - **TikTok - Insights**
+  - [Read TikTok insights](/llms.mdx/docs/api/tiktok-insights/TiktokController_getInsights.md): Reads TikTok reporting insights for a validated ad account owned by the authenticated external user.
+
+  - **TikTok - Pixels**
+  - [Read TikTok pixel event statistics](/llms.mdx/docs/api/tiktok-pixels/TiktokController_getPixelEvents.md): Reads TikTok pixel event statistics for a validated ad account owned by the authenticated external user.
+  - [Read TikTok pixels](/llms.mdx/docs/api/tiktok-pixels/TiktokController_getPixels.md): Reads TikTok pixels for a validated ad account owned by the authenticated external user.
+
+  - **TikTok - Smart+ Materials**
+  - [Read TikTok Smart+ material review information](/llms.mdx/docs/api/tiktok-smart-materials/TiktokController_readSmartPlusMaterialReviewInfo.md): Returns creative review information for Smart+ ad materials. `ad_material_ids` is forwarded verbatim to TikTok.

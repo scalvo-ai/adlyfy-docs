@@ -1,0 +1,82 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/16s8xw9ftok9j.js"
+5:"/_next/static/chunks/05vgqenf1nlzl.js"
+6:"/_next/static/chunks/3l8zet458bkh3.js"
+7:"/_next/static/chunks/2h6g6z91zmrwa.js"
+8:"/_next/static/chunks/3bykcpa12xv7p.js"
+9:I[39756,["$4","$5","$6","$7","$8"],"default"]
+a:I[37457,["$4","$5","$6","$7","$8"],"default"]
+f:"/_next/static/chunks/2y9lko7gsz7eo.js"
+10:"/_next/static/chunks/3otn4cximlgso.js"
+11:"/_next/static/chunks/1ijfiwv39g7zk.js"
+12:"/_next/static/chunks/0ofoybmbuca2s.js"
+13:"/_next/static/chunks/3s7zkhk8pyjg2.js"
+14:"/_next/static/chunks/31r3lv8mehdsc.js"
+15:"/_next/static/chunks/12svt1tumxaw5.js"
+16:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsTitle"]
+18:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsDescription"]
+19:"MarkdownCopyButton"
+1a:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:"ViewOptionsPopover"
+1c:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"$1b"]
+1d:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1e:I[44324,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"CodeBlock"]
+1f:I[44324,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"Pre"]
+2a:"ViewportBoundary"
+2b:I[97367,["$4","$5","$6","$7","$8"],"$2a"]
+2c:"MetadataBoundary"
+2d:I[97367,["$4","$5","$6","$7","$8"],"$2c"]
+2e:"$Sreact.suspense"
+2f:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+c:C
+d:X
+20:Tca6,<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -G</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;https://api.adlyfy.dev/api/v1/meta/insights&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  -H</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;x-api-key: YOUR_API_KEY&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  -H</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;Authorization: Bearer ACCESS_TOKEN&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;adAccountId=act_1234567890&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;level=campaign&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;startDate=2026-03-01&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;endDate=2026-03-30&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;timeIncrement=1&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;fields=campaign_name&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;fields=spend&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;fields=impressions&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;fields=clicks&quot;</span></span>e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L16",null,{"toc":[],"children":[["$","$L17",null,{"children":"Meta insights"}],["$","$L18",null,{"className":"mb-0"}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pb-6","children":[["$","$L1a",null,{"markdownUrl":"/llms.mdx/docs/recipes/meta-insights.md"}],["$","$L1c",null,{"markdownUrl":"/llms.mdx/docs/recipes/meta-insights.md"}]]}],["$","$L1d",null,{"children":[["$","p",null,{"children":"Read spend and results for an active Meta ad account, by campaign, per day."}],"\n",["$","$L1e",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"m 4,4 a 1,1 0 0 0 -0.7070312,0.2929687 1,1 0 0 0 0,1.4140625 L 8.5859375,11 3.2929688,16.292969 a 1,1 0 0 0 0,1.414062 1,1 0 0 0 1.4140624,0 l 5.9999998,-6 a 1.0001,1.0001 0 0 0 0,-1.414062 L 4.7070312,4.2929687 A 1,1 0 0 0 4,4 Z m 8,14 a 1,1 0 0 0 -1,1 1,1 0 0 0 1,1 h 8 a 1,1 0 0 0 1,-1 1,1 0 0 0 -1,-1 z\" fill=\"currentColor\" /></svg>","children":["$","$L1f",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"$20"}}]}]}],"\n","$L21","\n","$L22","\n","$L23"]}]]}],["$L24","$L25","$L26","$L27"],"$L28"]}],"p":"$@29","v":null,"s":"$d"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"recipes/meta-insights","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L2b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Meta insights · Adlyfy"}],["$","meta","1",{"property":"og:title","content":"Meta insights · Adlyfy"}],["$","meta","2",{"property":"og:image","content":"https://docs.adlyfy.dev/og/docs/recipes/meta-insights/image.png"}],["$","meta","3",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","4",{"name":"twitter:title","content":"Meta insights · Adlyfy"}],["$","meta","5",{"name":"twitter:image","content":"https://docs.adlyfy.dev/og/docs/recipes/meta-insights/image.png"}],["$","link","6",{"rel":"icon","href":"/favicon.ico?favicon.17qy69x1bf_x8.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","7",{"rel":"icon","href":"/icon.svg?icon.066cbp01rqh2l.svg","sizes":"any","type":"image/svg+xml"}],["$","link","8",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.2iufi09klnr46.png","sizes":"180x180","type":"image/png"}],["$","$L2f","9",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@30","v":null,"s":"$d"}},"u":"$@31","b":"hqZMeixEFkZIroVL6wVIG"}
+33:I[47873,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"default"]
+34:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+32:T115d,<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  &quot;success&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  &quot;data&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    &quot;data&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        &quot;date_start&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;2026-03-01&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        &quot;date_stop&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;2026-03-01&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        &quot;campaign_id&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;120000000001&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        &quot;campaign_name&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;Lead Gen - March&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        &quot;spend&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;41.20&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        &quot;impressions&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;3200&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        &quot;clicks&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;140&quot;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ],</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    &quot;paging&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&quot;cursors&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&quot;before&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;MAZDZD&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&quot;after&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;MjQZD&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>21:["$","$L1e",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"M 6,1 C 4.354992,1 3,2.354992 3,4 v 16 c 0,1.645008 1.354992,3 3,3 h 12 c 1.645008,0 3,-1.354992 3,-3 V 8 7 A 1.0001,1.0001 0 0 0 20.707031,6.2929687 l -5,-5 A 1.0001,1.0001 0 0 0 15,1 h -1 z m 0,2 h 7 v 3 c 0,1.645008 1.354992,3 3,3 h 3 v 11 c 0,0.564129 -0.435871,1 -1,1 H 6 C 5.4358712,21 5,20.564129 5,20 V 4 C 5,3.4358712 5.4358712,3 6,3 Z M 15,3.4140625 18.585937,7 H 16 C 15.435871,7 15,6.5641288 15,6 Z\" fill=\"currentColor\" /></svg>","children":["$","$L1f",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"$32"}}]}]}]
+22:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Parameter"}],["$","th",null,{"children":"Use"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"level"}]}],["$","td",null,{"children":[["$","code",null,{"children":"account"}],", ",["$","code",null,{"children":"campaign"}],", ",["$","code",null,{"children":"adset"}]," or ",["$","code",null,{"children":"ad"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"startDate"}],", ",["$","code",null,{"children":"endDate"}]]}],["$","td",null,{"children":["Inclusive dates; or ",["$","code",null,{"children":"datePreset"}],", such as ",["$","code",null,{"children":"last_30d"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"timeIncrement"}]}],["$","td",null,{"children":[["$","code",null,{"children":"1"}]," for one row per day"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"breakdown"}]}],["$","td",null,{"children":["Split rows, such as ",["$","code",null,{"children":"age"}]," or ",["$","code",null,{"children":"gender"}],"; repeat for several"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"campaignId"}],", ",["$","code",null,{"children":"adsetId"}],", ",["$","code",null,{"children":"adId"}]]}],["$","td",null,{"children":"Limit to these objects; repeat for several"}]]}]]}]]}]}]
+23:["$","p",null,{"children":["Meta returns numbers as strings. Page through long results with the ",["$","code",null,{"children":"after"}]," cursor, as in ",["$","$L33",null,{"href":"/docs/pagination","children":"Pagination"}],". All parameters are in the ",["$","$L33",null,{"href":"/docs/api/meta-insights/MetaController_getInsights","children":"API reference"}],"."]}]
+24:["$","script","script-0",{"src":"/_next/static/chunks/0ofoybmbuca2s.js","async":true}]
+25:["$","script","script-1",{"src":"/_next/static/chunks/3s7zkhk8pyjg2.js","async":true}]
+26:["$","script","script-2",{"src":"/_next/static/chunks/31r3lv8mehdsc.js","async":true}]
+27:["$","script","script-3",{"src":"/_next/static/chunks/12svt1tumxaw5.js","async":true}]
+28:["$","$L34",null,{"children":["$","$2e",null,{"name":"Next.MetadataOutlet","children":"$@35"}]}]
+31:true
+d:300
+35:null
+d:C
+b:"$undefined"
+30:"$undefined"
+29:"$undefined"

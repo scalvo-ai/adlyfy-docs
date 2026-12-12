@@ -1,0 +1,80 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/16s8xw9ftok9j.js"
+5:"/_next/static/chunks/05vgqenf1nlzl.js"
+6:"/_next/static/chunks/3l8zet458bkh3.js"
+7:"/_next/static/chunks/2h6g6z91zmrwa.js"
+8:"/_next/static/chunks/3bykcpa12xv7p.js"
+9:I[39756,["$4","$5","$6","$7","$8"],"default"]
+a:I[37457,["$4","$5","$6","$7","$8"],"default"]
+f:"/_next/static/chunks/2y9lko7gsz7eo.js"
+10:"/_next/static/chunks/3otn4cximlgso.js"
+11:"/_next/static/chunks/1ijfiwv39g7zk.js"
+12:"/_next/static/chunks/0ofoybmbuca2s.js"
+13:"/_next/static/chunks/3s7zkhk8pyjg2.js"
+14:"/_next/static/chunks/31r3lv8mehdsc.js"
+15:"/_next/static/chunks/12svt1tumxaw5.js"
+16:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
+17:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsTitle"]
+18:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsDescription"]
+19:"MarkdownCopyButton"
+1a:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:"ViewOptionsPopover"
+1c:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"$1b"]
+1d:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1e:I[94157,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"Heading"]
+1f:I[44324,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"CodeBlock"]
+20:I[44324,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"Pre"]
+2d:"ViewportBoundary"
+2e:I[97367,["$4","$5","$6","$7","$8"],"$2d"]
+2f:"MetadataBoundary"
+30:I[97367,["$4","$5","$6","$7","$8"],"$2f"]
+31:"$Sreact.suspense"
+32:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+c:C
+d:X
+21:Tb9d,<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -G</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;https://api.adlyfy.dev/api/v1/google/insights&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  -H</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;x-api-key: YOUR_API_KEY&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  -H</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;Authorization: Bearer ACCESS_TOKEN&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;adAccountId=1234567890&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;level=campaign&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;fields=clicks&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;fields=impressions&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;fields=cost_micros&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;startDate=2026-03-01&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;endDate=2026-03-30&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;convertMicros=true&quot;</span></span>e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L16",null,{"toc":[{"depth":2,"url":"#structured-query","title":"Structured query"},{"depth":2,"url":"#gaql","title":"GAQL"}],"children":[["$","$L17",null,{"children":"Google Ads insights"}],["$","$L18",null,{"className":"mb-0"}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pb-6","children":[["$","$L1a",null,{"markdownUrl":"/llms.mdx/docs/recipes/google-ads-insights.md"}],["$","$L1c",null,{"markdownUrl":"/llms.mdx/docs/recipes/google-ads-insights.md"}]]}],["$","$L1d",null,{"children":[["$","p",null,{"children":"Read clicks, impressions and cost for an active Google Ads account."}],"\n",["$","$L1e",null,{"as":"h2","id":"structured-query","children":"Structured query"}],"\n",["$","$L1f",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"m 4,4 a 1,1 0 0 0 -0.7070312,0.2929687 1,1 0 0 0 0,1.4140625 L 8.5859375,11 3.2929688,16.292969 a 1,1 0 0 0 0,1.414062 1,1 0 0 0 1.4140624,0 l 5.9999998,-6 a 1.0001,1.0001 0 0 0 0,-1.414062 L 4.7070312,4.2929687 A 1,1 0 0 0 4,4 Z m 8,14 a 1,1 0 0 0 -1,1 1,1 0 0 0 1,1 h 8 a 1,1 0 0 0 1,-1 1,1 0 0 0 -1,-1 z\" fill=\"currentColor\" /></svg>","children":["$","$L20",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"$21"}}]}]}],"\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26"]}]]}],["$L27","$L28","$L29","$L2a"],"$L2b"]}],"p":"$@2c","v":null,"s":"$d"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"recipes/google-ads-insights","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L2e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L30",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$31",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Google Ads insights · Adlyfy"}],["$","meta","1",{"property":"og:title","content":"Google Ads insights · Adlyfy"}],["$","meta","2",{"property":"og:image","content":"https://docs.adlyfy.dev/og/docs/recipes/google-ads-insights/image.png"}],["$","meta","3",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","4",{"name":"twitter:title","content":"Google Ads insights · Adlyfy"}],["$","meta","5",{"name":"twitter:image","content":"https://docs.adlyfy.dev/og/docs/recipes/google-ads-insights/image.png"}],["$","link","6",{"rel":"icon","href":"/favicon.ico?favicon.17qy69x1bf_x8.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","7",{"rel":"icon","href":"/icon.svg?icon.066cbp01rqh2l.svg","sizes":"any","type":"image/svg+xml"}],["$","link","8",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.2iufi09klnr46.png","sizes":"180x180","type":"image/png"}],["$","$L32","9",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@33","v":null,"s":"$d"}},"u":"$@34","b":"hqZMeixEFkZIroVL6wVIG"}
+37:I[47873,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"default"]
+38:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+35:Tb03,<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  &quot;success&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  &quot;data&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      &quot;campaign&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&quot;id&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;11111111&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&quot;name&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;Search - Brand&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      &quot;metrics&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&quot;impressions&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;52000&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&quot;clicks&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;3100&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&quot;costMicros&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&quot;420000000&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>22:["$","$L1f",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"M 6,1 C 4.354992,1 3,2.354992 3,4 v 16 c 0,1.645008 1.354992,3 3,3 h 12 c 1.645008,0 3,-1.354992 3,-3 V 8 7 A 1.0001,1.0001 0 0 0 20.707031,6.2929687 l -5,-5 A 1.0001,1.0001 0 0 0 15,1 h -1 z m 0,2 h 7 v 3 c 0,1.645008 1.354992,3 3,3 h 3 v 11 c 0,0.564129 -0.435871,1 -1,1 H 6 C 5.4358712,21 5,20.564129 5,20 V 4 C 5,3.4358712 5.4358712,3 6,3 Z M 15,3.4140625 18.585937,7 H 16 C 15.435871,7 15,6.5641288 15,6 Z\" fill=\"currentColor\" /></svg>","children":["$","$L20",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"$35"}}]}]}]
+23:["$","$L1e",null,{"as":"h2","id":"gaql","children":"GAQL"}]
+24:["$","p",null,{"children":["For anything the structured fields do not cover, send a Google Ads Query Language query in ",["$","code",null,{"children":"raw_query"}],":"]}]
+36:T5af,<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -G</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;https://api.adlyfy.dev/api/v1/google/insights&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  -H</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;x-api-key: YOUR_API_KEY&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  -H</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;Authorization: Bearer ACCESS_TOKEN&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;adAccountId=1234567890&quot;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --data-urlencode</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> &quot;raw_query=SELECT campaign.id, campaign.name, metrics.clicks FROM campaign WHERE segments.date DURING LAST_30_DAYS&quot;</span></span>25:["$","$L1f",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"m 4,4 a 1,1 0 0 0 -0.7070312,0.2929687 1,1 0 0 0 0,1.4140625 L 8.5859375,11 3.2929688,16.292969 a 1,1 0 0 0 0,1.414062 1,1 0 0 0 1.4140624,0 l 5.9999998,-6 a 1.0001,1.0001 0 0 0 0,-1.414062 L 4.7070312,4.2929687 A 1,1 0 0 0 4,4 Z m 8,14 a 1,1 0 0 0 -1,1 1,1 0 0 0 1,1 h 8 a 1,1 0 0 0 1,-1 1,1 0 0 0 -1,-1 z\" fill=\"currentColor\" /></svg>","children":["$","$L20",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"$36"}}]}]}]
+26:["$","p",null,{"children":["The account ID is the customer ID without dashes. Google reports money in micros (millionths of the currency unit); ",["$","code",null,{"children":"convertMicros=true"}]," converts it. Results come back in one response, so keep the date range tight. All parameters are in the ",["$","$L37",null,{"href":"/docs/api/google/GoogleController_getInsights","children":"API reference"}],"."]}]
+27:["$","script","script-0",{"src":"/_next/static/chunks/0ofoybmbuca2s.js","async":true}]
+28:["$","script","script-1",{"src":"/_next/static/chunks/3s7zkhk8pyjg2.js","async":true}]
+29:["$","script","script-2",{"src":"/_next/static/chunks/31r3lv8mehdsc.js","async":true}]
+2a:["$","script","script-3",{"src":"/_next/static/chunks/12svt1tumxaw5.js","async":true}]
+2b:["$","$L38",null,{"children":["$","$31",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]
+34:true
+d:300
+39:null
+d:C
+b:"$undefined"
+33:"$undefined"
+2c:"$undefined"
