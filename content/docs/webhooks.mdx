@@ -17,7 +17,7 @@ Meta ──event──▶ Adlyfy ──signed POST──▶ your address
 
 You do not set anything in the Meta dashboard: Adlyfy puts its own address into your Meta app for the topics you chose. If your app already sends a topic group (ad account, Page, catalog, application, permissions) to another address, Adlyfy leaves it as it is, and that group's events do not reach you.
 
-Use a Meta app of your own. Workspaces that share one also share its secret, and each receives the app's events that Adlyfy cannot match to a user.
+Use a Meta app of your own. Workspaces that share one also share its secret, and with it one could send the other a false event (never read one).
 
 ## Events
 
@@ -30,14 +30,13 @@ Use a Meta app of your own. Workspaces that share one also share its secret, and
 | `meta.ad_account.ad_recommendations` | Meta has a recommendation for an ad |
 | `meta.ad_account.creative_fatigue` | People have seen a creative too often |
 | `meta.ad_account.product_set_issue` | A product set used by ads has a problem |
-| `meta.ad_account.ads_async_creation_request` | A request to create ads in the background ended |
 | `meta.page.leadgen` | Somebody sent a lead form |
 | `meta.catalog.items_batch` | A batch of product changes was processed |
 | `meta.catalog.product_feed` | A product feed upload was processed |
 | `meta.application.ads_rules_engine` | An automated rule with the `PING_ENDPOINT` action matched |
 | `meta.application.async_requests` | A background report is ready. Not usable yet: no Adlyfy call starts one |
 | `meta.application.ad_account` | The status of an ad account changes, for example it is disabled |
-| `meta.permissions.changed` | A person granted or removed a permission of your app |
+| `meta.permissions.changed` | A person who connected granted or removed a permission of your app. The first ones of a new login can be missing |
 
 An event says what changed, not the new numbers: read the object or its insights to get them.
 
@@ -80,10 +79,26 @@ X-Adlyfy-Signature:  v1=<hex hmac>
 - `value` is Meta's own object. Compare the words in it without upper and lower case: Meta's differ from its documentation.
 - Every id is a string. Meta sends ids as numbers that are too long for JavaScript.
 - `object_id` is an ad account id without `act_`, a Page id, a catalog id, your app id (application events) or the person's id for your app (permission events).
-- `connections` is empty when Adlyfy cannot tell which user the event is about. It then goes to every workspace on the Meta app, except report events, and you tell from the ids.
-- `connections` says which of your users the event is about. If several share an ad account, you get one event that lists them all.
+- `connections` says which of your users the event is about ([how Adlyfy knows](#which-user-an-event-belongs-to)). If several share an ad account, you get one event that lists them all.
 - `meta_time` is when Meta sent the event, in Unix seconds.
 - A lead event carries its ids (`leadgen_id`, `form_id`, `page_id`, `ad_id`, `adgroup_id`, `created_time`) and [the answers](#lead-answers).
+
+## Which user an event belongs to
+
+Only permission events name a person. Every other event names an ad account, a Page, a catalog or a report, and Adlyfy looks for the users who have it:
+
+| Event about | Belongs to |
+| --- | --- |
+| An ad account | The users who activated it, from that moment |
+| A Page or catalog | The users [it was named for](#pages-and-catalogs) |
+| A person's permissions | The user who connected as that person |
+| A report | The user whose call started it |
+
+That ends when the user disconnects, when you deactivate the account or remove the Page or catalog, or when Meta says that the person lost it. Adlyfy asks once a day, and a first no is asked again an hour later. It does not end when the login runs out, when Meta does not answer, or when an ad account is closed.
+
+A login that ran out cannot be asked any more. Its events end 90 days after Meta's last yes, unless the user connects again. An event about something that none of your users has does not come.
+
+Meta stops the events of an ad account that it disables, and does not start them again when the account comes back. Adlyfy subscribes it again within the hour if you listen to `meta.application.ad_account`, otherwise at its next daily check.
 
 ## Lead answers
 
@@ -96,7 +111,9 @@ A `meta.page.leadgen` event also carries `data.field_data`, the person's answers
 ]
 ```
 
-Adlyfy reads them from Meta at the moment it sends the event, with that user's access, and does not store them: the portal's delivery log shows ids only. If Meta will not give them, for example because `leads_retrieval` was taken back, the event arrives without them and `data.field_data_error` says why. They are personal data: protect what you receive.
+Adlyfy reads them from Meta at the moment it sends the event, with that user's access, and does not store them: the portal's delivery log shows ids only. If Meta will not give them, for example because `leads_retrieval` was taken back, the event arrives without them and `data.field_data_error` says why.
+
+They are personal data: protect what you receive. An event with answers names in `connections` only the users whose access to the Page Meta confirmed in the last two days. Your other users who have the Page, for example with a login that ran out, are in `data.connections_without_answers`: tell them about the lead, not its answers.
 
 ## Verify the signature
 
@@ -139,8 +156,8 @@ curl -X POST "https://qa.api.adlyfy.dev/api/v1/meta/webhooks/objects" \
 
 | `status` | Meaning |
 | --- | --- |
-| `ACTIVE` | Events arrive. Adlyfy checks the person's access once a day |
-| `FAILED` | No events arrive; `lastError` says why |
+| `ACTIVE` | Subscribed at Meta: events arrive. Adlyfy checks the person's access once a day |
+| `FAILED` | Meta did not subscribe it at the last check, so do not count on events; `lastError` says why. Adlyfy asks again within a day, and right after the user reconnects |
 | `CANCELLED` | Being removed |
 
 A disconnect ends all of it: after the user connects again, activate the ad accounts and name the Pages and catalogs again.
