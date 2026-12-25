@@ -17,7 +17,7 @@ Meta ──event──▶ Adlyfy ──signed POST──▶ your address
 
 You do not set anything in the Meta dashboard: Adlyfy puts its own address into your Meta app for the topics you chose. If your app already sends a topic group (ad account, Page, catalog, application, permissions) to another address, Adlyfy leaves it as it is, and that group's events do not reach you.
 
-Use a Meta app of your own. Workspaces that share one also share its secret.
+Use a Meta app of your own. Workspaces that share one also share its secret, and each receives the app's events that Adlyfy cannot match to a user.
 
 ## Events
 
@@ -80,6 +80,7 @@ X-Adlyfy-Signature:  v1=<hex hmac>
 - `value` is Meta's own object. Compare the words in it without upper and lower case: Meta's differ from its documentation.
 - Every id is a string. Meta sends ids as numbers that are too long for JavaScript.
 - `object_id` is an ad account id without `act_`, a Page id, a catalog id, your app id (application events) or the person's id for your app (permission events).
+- `connections` is empty when Adlyfy cannot tell which user the event is about. It then goes to every workspace on the Meta app, except report events, and you tell from the ids.
 - `connections` says which of your users the event is about. If several share an ad account, you get one event that lists them all.
 - `meta_time` is when Meta sent the event, in Unix seconds.
 - A lead event carries its ids (`leadgen_id`, `form_id`, `page_id`, `ad_id`, `adgroup_id`, `created_time`) and [the answers](#lead-answers).
