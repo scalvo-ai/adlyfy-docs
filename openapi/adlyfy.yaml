@@ -24,6 +24,8 @@ tags:
     x-displayName: Meta - Lead Forms
   - name: Meta - Pixels & Conversions
     x-displayName: Meta - Pixels & Conversions
+  - name: Meta - Webhooks
+    x-displayName: Meta - Webhooks
   - name: TikTok - Account & Import
     x-displayName: TikTok - Account & Import
   - name: TikTok - Assets
@@ -8034,6 +8036,144 @@ paths:
       security:
         - JWT-auth1: []
       x-run-in-apidog: https://app.apidog.com/web/project/1087356/apis/api-37274371-run
+  /api/v1/meta/webhooks/objects:
+    get:
+      summary: List what gets webhook events
+      deprecated: false
+      description: >-
+        The ad accounts, Pages and catalogs this user's Meta connection gets
+        webhook events about. See the Webhooks guide.
+      tags:
+        - Meta - Webhooks
+      parameters:
+        - name: x-api-key
+          in: header
+          description: ""
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: ""
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                success: true
+                count: 1
+                data:
+                  - object: ad_account
+                    objectId: "1234567890"
+                    status: ACTIVE
+                    lastError: null
+                    confirmedAt: "2026-12-23T10:00:15.000Z"
+          headers: {}
+    post:
+      summary: Get events about a Page or catalog
+      deprecated: false
+      description: >-
+        Subscribes the Meta app to a Page (lead forms) or a product catalog with
+        the connected person's own access. Safe to call again. A catalog needs a
+        business login.
+      tags:
+        - Meta - Webhooks
+      parameters:
+        - name: x-api-key
+          in: header
+          description: ""
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: ""
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                object:
+                  type: string
+                  enum:
+                    - page
+                    - catalog
+                objectId:
+                  type: string
+              required:
+                - object
+                - objectId
+            example:
+              object: page
+              objectId: "9876543210"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                success: true
+                data:
+                  object: page
+                  objectId: "9876543210"
+                  status: ACTIVE
+                  lastError: null
+                  confirmedAt: "2026-12-23T10:00:15.000Z"
+          headers: {}
+  /api/v1/meta/webhooks/objects/{object}/{objectId}:
+    delete:
+      summary: Stop events about a Page or catalog
+      deprecated: false
+      description: An ad account stops when you deactivate it.
+      tags:
+        - Meta - Webhooks
+      parameters:
+        - name: object
+          in: path
+          description: page or catalog
+          required: true
+          schema:
+            type: string
+        - name: objectId
+          in: path
+          description: Meta's id of it
+          required: true
+          schema:
+            type: string
+        - name: x-api-key
+          in: header
+          description: ""
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: ""
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                success: true
+          headers: {}
 components:
   schemas:
     AcceptInvitationDto:

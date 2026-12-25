@@ -1,0 +1,144 @@
+---
+title: Webhooks
+---
+
+Adlyfy receives Meta's webhooks for your [developer app](/docs/developer-apps) and sends each event to your own address: signed, and retried while your address is down.
+
+```
+Meta ──event──▶ Adlyfy ──signed POST──▶ your address
+                         ◀── 2xx ──────
+```
+
+## Set up
+
+1. In the portal, open **Tenant settings → Webhooks**, add your HTTPS address and choose events. The signing secret is shown once.
+2. Activate the ad accounts you want events about (`POST /ads-accounts/activate`). Adlyfy subscribes them at Meta about a minute later.
+3. For lead forms and catalogs, your software names each Page or catalog, for one user at a time ([below](#pages-and-catalogs)).
+
+You do not set anything in the Meta dashboard: Adlyfy puts its own address into your Meta app for the topics you chose. If your app already sends a topic group (ad account, Page, catalog, application, permissions) to another address, Adlyfy leaves it as it is, and that group's events do not reach you.
+
+Use a Meta app of your own. Workspaces that share one also share its secret.
+
+## Events
+
+| Event type | Fires when |
+| --- | --- |
+| `meta.ad_account.effective_status` | The delivery status of a campaign, ad set or ad changes |
+| `meta.ad_account.with_issues_ad_objects` | A campaign, ad set or ad stopped delivering because of an issue |
+| `meta.ad_account.in_process_ad_objects` | A campaign, ad set or ad finished processing |
+| `meta.ad_account.subscriptions` | One of your alert rules on the ad account matches. Adlyfy has no call for creating rules yet |
+| `meta.ad_account.ad_recommendations` | Meta has a recommendation for an ad |
+| `meta.ad_account.creative_fatigue` | People have seen a creative too often |
+| `meta.ad_account.product_set_issue` | A product set used by ads has a problem |
+| `meta.ad_account.ads_async_creation_request` | A request to create ads in the background ended |
+| `meta.page.leadgen` | Somebody sent a lead form |
+| `meta.catalog.items_batch` | A batch of product changes was processed |
+| `meta.catalog.product_feed` | A product feed upload was processed |
+| `meta.application.ads_rules_engine` | An automated rule with the `PING_ENDPOINT` action matched |
+| `meta.application.async_requests` | A background report is ready. Not usable yet: no Adlyfy call starts one |
+| `meta.application.ad_account` | The status of an ad account changes, for example it is disabled |
+| `meta.permissions.changed` | A person granted or removed a permission of your app |
+
+An event says what changed, not the new numbers: read the object or its insights to get them.
+
+## What arrives
+
+```
+POST <your address>
+Content-Type: application/json
+X-Adlyfy-Event-Id:   <uuid>
+X-Adlyfy-Event-Type: meta.ad_account.with_issues_ad_objects
+X-Adlyfy-Timestamp:  1782862130
+X-Adlyfy-Signature:  v1=<hex hmac>
+```
+
+```json
+{
+  "id": "<event uuid>",
+  "type": "meta.ad_account.with_issues_ad_objects",
+  "created": "2026-12-23T10:00:00.000Z",
+  "platform": "meta",
+  "data": {
+    "object": "ad_account",
+    "object_id": "1234567890",
+    "field": "with_issues_ad_objects",
+    "value": {
+      "id": "120200000000000001",
+      "level": "AD",
+      "error_code": 1815869,
+      "error_summary": "…",
+      "error_message": "…"
+    },
+    "meta_time": 1782862117,
+    "connections": [
+      { "connection_id": "<uuid>", "external_user_id": "user-123" }
+    ]
+  }
+}
+```
+
+- `value` is Meta's own object. Compare the words in it without upper and lower case: Meta's differ from its documentation.
+- Every id is a string. Meta sends ids as numbers that are too long for JavaScript.
+- `object_id` is an ad account id without `act_`, a Page id, a catalog id, your app id (application events) or the person's id for your app (permission events).
+- `connections` says which of your users the event is about. If several share an ad account, you get one event that lists them all.
+- `meta_time` is when Meta sent the event, in Unix seconds.
+- A lead event carries ids only (`leadgen_id`, `form_id`, `page_id`, `ad_id`, `adgroup_id`, `created_time`). Adlyfy does not store the person's answers: read them from Meta with the `leadgen_id`.
+
+## Verify the signature
+
+Sign the timestamp, a dot and the raw body with your address's secret, and compare. Also reject a timestamp that is too old.
+
+```js
+import { createHmac, timingSafeEqual } from 'crypto';
+
+function verify(secret, headers, rawBody) {
+  const signed = `${headers['x-adlyfy-timestamp']}.${rawBody}`;
+  const expected = 'v1=' + createHmac('sha256', secret).update(signed).digest('hex');
+  const a = Buffer.from(expected);
+  const b = Buffer.from(headers['x-adlyfy-signature'] || '');
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+```
+
+## Answering and retries
+
+- Answer `2xx` within 10 seconds and do your work afterwards. Redirects are not followed.
+- Anything else is retried after 1 min, 5 min, 30 min, 2 h, 12 h, 24 h, 24 h and 24 h. Then the delivery is marked `EXHAUSTED` and the workspace owner is told.
+- The same event can arrive more than once. Skip an `X-Adlyfy-Event-Id` you have already handled. In rare cases Meta itself reports one change twice: then the id and `meta_time` differ, and `object_id`, `field` and `value` are the same.
+- The portal keeps a delivery log, and its **Test** button sends a `ping` event to one address.
+
+## Pages and catalogs
+
+Your software makes these calls with your API key and [the user's access token](/docs/authentication), any time after that user has connected Meta. There is no screen for it in the portal.
+
+```bash
+curl -X POST "https://api.adlyfy.dev/api/v1/meta/webhooks/objects" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "object": "page", "objectId": "9876543210" }'
+```
+
+`object` is `page` (lead forms) or `catalog` (product updates). Adlyfy subscribes it with the connected person's own access, so one they cannot manage is refused with Meta's reason. Calling it again is safe. List the ids with `GET /meta/pages` and `GET /meta/businesses/{businessId}/product-catalogs`.
+
+`GET /meta/webhooks/objects` shows what this user's connection gets events about, and `DELETE /meta/webhooks/objects/{object}/{objectId}` stops a Page or catalog.
+
+| `status` | Meaning |
+| --- | --- |
+| `ACTIVE` | Events arrive. Adlyfy checks the person's access once a day |
+| `FAILED` | No events arrive; `lastError` says why |
+| `CANCELLED` | Being removed |
+
+A disconnect ends all of it: after the user connects again, activate the ad accounts and name the Pages and catalogs again.
+
+### Permissions the person must grant
+
+| For | Permissions |
+| --- | --- |
+| Ad accounts | `ads_management` |
+| Lead forms | `pages_manage_metadata`, `pages_show_list`, `pages_read_engagement`, `leads_retrieval`, `ads_management` |
+| Catalogs | `catalog_management` |
+
+For lead forms the person also needs the task to manage ads on the Page.
+
+Catalogs need a **business login** (system user): Meta refuses a person's login even with `catalog_management` granted, and answers "Authentication Error", which here does not mean the login ran out. Catalog events can come about 10 minutes late, one for several batches: ask Meta about a batch with the `handle` your batch call gave you.

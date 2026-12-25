@@ -8,6 +8,9 @@ export function baseOptions(): BaseLayoutProps {
         <>
           <img src="/brand/adlyfy-wordmark-black.svg" alt={appName} className="h-5 dark:hidden" />
           <img src="/brand/adlyfy-wordmark-white.svg" alt={appName} className="h-5 hidden dark:block" />
+          {process.env.NEXT_PUBLIC_DOCS_ENV === 'qa' && (
+            <span className="ms-2 rounded bg-fd-muted px-1.5 text-xs font-semibold">QA</span>
+          )}
         </>
       ),
     },
