@@ -82,21 +82,20 @@ X-Adlyfy-Signature:  v1=<hex hmac>
 - `object_id` is an ad account id without `act_`, a Page id, a catalog id, your app id (application events) or the person's id for your app (permission events).
 - `connections` says which of your users the event is about. If several share an ad account, you get one event that lists them all.
 - `meta_time` is when Meta sent the event, in Unix seconds.
-- A lead event carries ids only (`leadgen_id`, `form_id`, `page_id`, `ad_id`, `adgroup_id`, `created_time`). Meta's message has no answers in it, and Adlyfy does not store them: [read them](#read-a-leads-answers) when you need them.
+- A lead event carries its ids (`leadgen_id`, `form_id`, `page_id`, `ad_id`, `adgroup_id`, `created_time`) and [the answers](#lead-answers).
 
-## Read a lead's answers
+## Lead answers
 
-For a lead that came from an ad, run the `listAdLeads` operation with the event's `ad_id`, with your API key and that user's access token. The person must have granted `leads_retrieval`.
+A `meta.page.leadgen` event also carries `data.field_data`, the person's answers as Meta gives them:
 
-```bash
-curl -X POST "https://api.adlyfy.dev/api/v1/meta/operations/execute?adAccountId=act_1234567890" \
-  -H "x-api-key: YOUR_API_KEY" \
-  -H "Authorization: Bearer ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{ "operationId": "listAdLeads", "args": { "adId": "120200000000000001" } }'
+```json
+"field_data": [
+  { "name": "full_name", "values": ["Jane Doe"] },
+  { "name": "email", "values": ["jane@example.com"] }
+]
 ```
 
-It lists the ad's leads; match `id` to the event's `leadgen_id`. A lead that did not come from an ad cannot be read through Adlyfy yet.
+Adlyfy reads them from Meta at the moment it sends the event, with that user's access, and does not store them: the portal's delivery log shows ids only. If Meta will not give them, for example because `leads_retrieval` was taken back, the event arrives without them and `data.field_data_error` says why. They are personal data: protect what you receive.
 
 ## Verify the signature
 
@@ -126,7 +125,7 @@ function verify(secret, headers, rawBody) {
 Your software makes these calls with your API key and [the user's access token](/docs/authentication), any time after that user has connected Meta. There is no screen for it in the portal.
 
 ```bash
-curl -X POST "https://api.adlyfy.dev/api/v1/meta/webhooks/objects" \
+curl -X POST "https://qa.api.adlyfy.dev/api/v1/meta/webhooks/objects" \
   -H "x-api-key: YOUR_API_KEY" \
   -H "Authorization: Bearer ACCESS_TOKEN" \
   -H "Content-Type: application/json" \

@@ -8037,6 +8037,9 @@ paths:
         - JWT-auth1: []
       x-run-in-apidog: https://app.apidog.com/web/project/1087356/apis/api-37274371-run
   /api/v1/meta/webhooks/objects:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
     get:
       summary: List what gets webhook events
       deprecated: false
@@ -8133,6 +8136,9 @@ paths:
                   confirmedAt: "2026-12-23T10:00:15.000Z"
           headers: {}
   /api/v1/meta/webhooks/objects/{object}/{objectId}:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
     delete:
       summary: Stop events about a Page or catalog
       deprecated: false
