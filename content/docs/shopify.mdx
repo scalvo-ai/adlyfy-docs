@@ -146,7 +146,9 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 - `{id}` is the number at the end of Shopify's id: `123` for `gid://shopify/Product/123`. Ids inside a body are the whole `gid://` text.
 - A body carries the values of Shopify's own input types, so Shopify's reference applies to them. A field the route does not take is refused with `400`, never dropped.
 - A change Shopify refuses comes back as success with `userErrors`; a missing permission as `body.errors` with `ACCESS_DENIED`. See [Errors](#errors).
-- No route refunds or captures money. Cancelling an order voids a payment that was authorised and not yet captured, and completing a draft order marks the order as paid unless the draft has payment terms.
+- `POST /shopify/orders/{id}/refunds` and `/capture` move money and cannot be undone. Cancelling an order refunds nothing, but voids a payment that was authorised and not yet captured; completing a draft order marks the order as paid unless the draft has payment terms.
+- The App billing routes are your app charging the store. The merchant approves a subscription or a one-time charge first; a usage charge needs no further approval.
+- To put a product into a collection or take it out, send `collectionsToJoin` or `collectionsToLeave` to `PATCH /shopify/products/{id}`.
 
 {/* typed-routes: start */}
 ### Shop
@@ -168,6 +170,9 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 | `POST /shopify/orders/{id}/open` | Take an order out of the archive |
 | `GET /shopify/orders/{id}/fulfillment-orders` | What of an order is still to be sent, and from where |
 | `POST /shopify/fulfillments` | Mark items as sent |
+| `GET /shopify/orders/{id}/transactions` | The payments of an order |
+| `POST /shopify/orders/{id}/refunds` | Refund an order |
+| `POST /shopify/orders/{id}/capture` | Capture an authorised payment |
 
 ### Draft orders
 
@@ -260,6 +265,23 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 | `GET /shopify/files` | List files |
 | `POST /shopify/files` | Add files by URL |
 | `POST /shopify/files/delete` | Delete files |
+
+### Themes
+
+| Request | What it does |
+|---|---|
+| `GET /shopify/themes` | List themes |
+| `GET /shopify/themes/{id}/files` | The files of a theme |
+
+### App billing
+
+| Request | What it does |
+|---|---|
+| `GET /shopify/billing` | The app's charges to this store |
+| `POST /shopify/billing/subscriptions` | Ask the merchant to subscribe |
+| `POST /shopify/billing/subscriptions/{id}/cancel` | Cancel the app's subscription |
+| `POST /shopify/billing/one-time-charges` | Ask the merchant to pay once |
+| `POST /shopify/billing/usage-records` | Charge for usage |
 
 ### Reports
 

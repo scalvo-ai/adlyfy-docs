@@ -50,6 +50,10 @@ tags:
     x-displayName: Shopify - Metafields and tags
   - name: Shopify - Files
     x-displayName: Shopify - Files
+  - name: Shopify - Themes
+    x-displayName: Shopify - Themes
+  - name: Shopify - App billing
+    x-displayName: Shopify - App billing
   - name: Shopify - Reports
     x-displayName: Shopify - Reports
   - name: Shopify - Webhooks
@@ -9608,6 +9612,230 @@ paths:
           description: Another store is connected, or the store is not activated.
         "424":
           description: The store has to sign in again.
+  /api/v1/shopify/orders/{id}/transactions:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    get:
+      summary: The payments of an order
+      description: Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.order`. See the [Shopify guide](/docs/shopify#errors) for errors.
+      operationId: shopify_listOrderTransactions
+      tags:
+        - Shopify - Orders
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: The number at the end of the gid://shopify/Order/… id.
+          schema:
+            type: string
+          example: "1234567890"
+        - name: adAccountId
+          in: query
+          required: true
+          description: The store, such as your-store.myshopify.com.
+          schema:
+            type: string
+          example: your-store.myshopify.com
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/orders/{id}/refunds:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    post:
+      summary: Refund an order
+      description: >-
+        Cannot be undone. `input` is Shopify's RefundInput: money goes back only for the payments that
+        `transactions` or `refundMethods` name. Send your own `idempotencyKey` to make a repeat safe;
+        without one, every call is a new refund. Needs `write_orders`.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.refundCreate`. See the [Shopify guide](/docs/shopify#errors) for errors.
+      operationId: shopify_refundOrder
+      tags:
+        - Shopify - Orders
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: The number at the end of the gid://shopify/Order/… id.
+          schema:
+            type: string
+          example: "1234567890"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - adAccountId
+                - input
+              properties:
+                adAccountId:
+                  type: string
+                  description: The store, in lower case.
+                  examples:
+                    - your-store.myshopify.com
+                input:
+                  type: object
+                  additionalProperties: true
+                  description: Shopify's
+                    [RefundInput](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/RefundInput).
+                idempotencyKey:
+                  type: string
+            example:
+              adAccountId: your-store.myshopify.com
+              idempotencyKey: refund-1001-damaged
+              input:
+                note: Damaged on arrival
+                refundLineItems:
+                  - lineItemId: gid://shopify/LineItem/1234567890
+                    quantity: 1
+                transactions:
+                  - orderId: gid://shopify/Order/1234567890
+                    parentId: gid://shopify/OrderTransaction/1234567890
+                    gateway: shopify_payments
+                    kind: REFUND
+                    amount: "25.00"
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/orders/{id}/capture:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    post:
+      summary: Capture an authorised payment
+      description: >-
+        Takes money from the buyer; a refund is the only way back. `parentTransactionId` is the
+        authorisation, from the order's transactions. Needs `write_orders`.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.orderCapture`. See the [Shopify guide](/docs/shopify#errors) for errors.
+      operationId: shopify_captureOrderPayment
+      tags:
+        - Shopify - Orders
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: The number at the end of the gid://shopify/Order/… id.
+          schema:
+            type: string
+          example: "1234567890"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - adAccountId
+                - input
+              properties:
+                adAccountId:
+                  type: string
+                  description: The store, in lower case.
+                  examples:
+                    - your-store.myshopify.com
+                input:
+                  type: object
+                  additionalProperties: true
+                  description: Shopify's
+                    [OrderCaptureInput](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/OrderCaptureInput).
+            example:
+              adAccountId: your-store.myshopify.com
+              input:
+                parentTransactionId: gid://shopify/OrderTransaction/1234567890
+                amount: "25.00"
+                currency: USD
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
   /api/v1/shopify/draft-orders:
     servers:
       - url: https://qa.api.adlyfy.dev
@@ -10483,7 +10711,12 @@ paths:
           description: The store has to sign in again.
     patch:
       summary: Change a product
-      description: Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+      description: >-
+        `collectionsToJoin` and `collectionsToLeave`, lists of collection gids, put it into
+        collections or take it out.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
         `data.body.data.productUpdate`. See the [Shopify guide](/docs/shopify#errors) for errors.
       operationId: shopify_updateProduct
       tags:
@@ -12674,6 +12907,532 @@ paths:
               adAccountId: your-store.myshopify.com
               fileIds:
                 - gid://shopify/MediaImage/1234567890
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/themes:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    get:
+      summary: List themes
+      description: >-
+        Needs `read_themes`. Changing a theme needs an exemption from Shopify, so there is no route
+        for it.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.themes`. See the [Shopify guide](/docs/shopify#errors) for errors.
+      operationId: shopify_listThemes
+      tags:
+        - Shopify - Themes
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+        - name: adAccountId
+          in: query
+          required: true
+          description: The store, such as your-store.myshopify.com.
+          schema:
+            type: string
+          example: your-store.myshopify.com
+        - name: first
+          in: query
+          description: Items in a page, 1 to 100.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: after
+          in: query
+          description: pageInfo.endCursor of the page before.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/themes/{id}/files:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    get:
+      summary: The files of a theme
+      description: >-
+        `filenames`, such as `layout/theme.liquid`, narrows the list. Text files come with their
+        content. Needs `read_themes`.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.theme`. See the [Shopify guide](/docs/shopify#errors) for errors.
+      operationId: shopify_listThemeFiles
+      tags:
+        - Shopify - Themes
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: The number at the end of the gid://shopify/OnlineStoreTheme/… id.
+          schema:
+            type: string
+          example: "1234567890"
+        - name: adAccountId
+          in: query
+          required: true
+          description: The store, such as your-store.myshopify.com.
+          schema:
+            type: string
+          example: your-store.myshopify.com
+        - name: first
+          in: query
+          description: Items in a page, 1 to 100.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: after
+          in: query
+          description: pageInfo.endCursor of the page before.
+          schema:
+            type: string
+        - name: filenames
+          in: query
+          description: A file name, such as layout/theme.liquid. Repeat it for more.
+          schema:
+            type: array
+            items:
+              type: string
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/billing:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    get:
+      summary: The app's charges to this store
+      description: Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.currentAppInstallation`. See the [Shopify guide](/docs/shopify#errors) for
+        errors.
+      operationId: shopify_getAppBilling
+      tags:
+        - Shopify - App billing
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+        - name: adAccountId
+          in: query
+          required: true
+          description: The store, such as your-store.myshopify.com.
+          schema:
+            type: string
+          example: your-store.myshopify.com
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/billing/subscriptions:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    post:
+      summary: Ask the merchant to subscribe
+      description: >-
+        Nothing is charged until the merchant approves at `confirmationUrl`. `test: true` makes a test
+        charge.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.appSubscriptionCreate`. See the [Shopify guide](/docs/shopify#errors) for
+        errors.
+      operationId: shopify_createAppSubscription
+      tags:
+        - Shopify - App billing
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - adAccountId
+                - name
+                - lineItems
+                - returnUrl
+              properties:
+                adAccountId:
+                  type: string
+                  description: The store, in lower case.
+                  examples:
+                    - your-store.myshopify.com
+                name:
+                  type: string
+                lineItems:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                    description: Shopify's
+                      [AppSubscriptionLineItemInput](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/AppSubscriptionLineItemInput).
+                returnUrl:
+                  type: string
+                test:
+                  type: boolean
+                trialDays:
+                  type: integer
+                replacementBehavior:
+                  type: string
+            example:
+              adAccountId: your-store.myshopify.com
+              name: Pro
+              returnUrl: https://your-app.example.com/billing/done
+              test: true
+              lineItems:
+                - plan:
+                    appRecurringPricingDetails:
+                      price:
+                        amount: "29.00"
+                        currencyCode: USD
+                      interval: EVERY_30_DAYS
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/billing/subscriptions/{id}/cancel:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    post:
+      summary: Cancel the app's subscription
+      description: >-
+        Ends at once. With `prorate: true` the unused days are credited.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.appSubscriptionCancel`. See the [Shopify guide](/docs/shopify#errors) for
+        errors.
+      operationId: shopify_cancelAppSubscription
+      tags:
+        - Shopify - App billing
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: The number at the end of the gid://shopify/AppSubscription/… id.
+          schema:
+            type: string
+          example: "1234567890"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - adAccountId
+              properties:
+                adAccountId:
+                  type: string
+                  description: The store, in lower case.
+                  examples:
+                    - your-store.myshopify.com
+                prorate:
+                  type: boolean
+            example:
+              adAccountId: your-store.myshopify.com
+              prorate: false
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/billing/one-time-charges:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    post:
+      summary: Ask the merchant to pay once
+      description: >-
+        Nothing is charged until the merchant approves at `confirmationUrl`. `test: true` makes a test
+        charge.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.appPurchaseOneTimeCreate`. See the [Shopify guide](/docs/shopify#errors) for
+        errors.
+      operationId: shopify_createOneTimeCharge
+      tags:
+        - Shopify - App billing
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - adAccountId
+                - name
+                - price
+                - returnUrl
+              properties:
+                adAccountId:
+                  type: string
+                  description: The store, in lower case.
+                  examples:
+                    - your-store.myshopify.com
+                name:
+                  type: string
+                price:
+                  type: object
+                  additionalProperties: true
+                  description: Shopify's
+                    [MoneyInput](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/MoneyInput).
+                returnUrl:
+                  type: string
+                test:
+                  type: boolean
+            example:
+              adAccountId: your-store.myshopify.com
+              name: Setup
+              price:
+                amount: "50.00"
+                currencyCode: USD
+              returnUrl: https://your-app.example.com/billing/done
+              test: true
+      responses:
+        "200":
+          description: Shopify's answer, whatever its status.
+          content:
+            application/json:
+              schema:
+                type: object
+        "400":
+          description: A field is missing or wrong.
+        "401":
+          description: The API key or the access token is missing, wrong or expired.
+        "404":
+          description: This user has no store connected.
+        "409":
+          description: Another store is connected, or the store is not activated.
+        "424":
+          description: The store has to sign in again.
+  /api/v1/shopify/billing/usage-records:
+    servers:
+      - url: https://qa.api.adlyfy.dev
+        description: QA
+    post:
+      summary: Charge for usage
+      description: >-
+        Charges the merchant with no further approval, up to the plan's capped amount. Send your own
+        `idempotencyKey` to make a repeat safe.
+
+
+        Shopify's answer is in `data` (`status`, `headers`, `body`); the result is under
+        `data.body.data.appUsageRecordCreate`. See the [Shopify guide](/docs/shopify#errors) for
+        errors.
+      operationId: shopify_createUsageCharge
+      tags:
+        - Shopify - App billing
+      parameters:
+        - name: x-api-key
+          in: header
+          description: Your API key.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Bearer and the access token of the external user.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - adAccountId
+                - subscriptionLineItemId
+                - price
+                - description
+              properties:
+                adAccountId:
+                  type: string
+                  description: The store, in lower case.
+                  examples:
+                    - your-store.myshopify.com
+                subscriptionLineItemId:
+                  type: string
+                price:
+                  type: object
+                  additionalProperties: true
+                  description: Shopify's
+                    [MoneyInput](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/MoneyInput).
+                description:
+                  type: string
+                idempotencyKey:
+                  type: string
+            example:
+              adAccountId: your-store.myshopify.com
+              subscriptionLineItemId: gid://shopify/AppSubscriptionLineItem/1234567890?v=1&index=0
+              price:
+                amount: "1.00"
+                currencyCode: USD
+              description: 1,000 emails
+              idempotencyKey: emails-2027-01-05
       responses:
         "200":
           description: Shopify's answer, whatever its status.
