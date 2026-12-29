@@ -7,6 +7,7 @@
     "developer-apps",
     "authentication",
     "connect-ad-accounts",
+    "shopify",
     "webhooks",
     "errors",
     "pagination",

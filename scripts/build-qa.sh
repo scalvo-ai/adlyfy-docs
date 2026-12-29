@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The QA docs: production's pages plus the webhooks section. Output in out/.
-# Only the webhooks page and its three calls name the QA API, the one place they exist.
+# The QA docs: production's pages plus webhooks and Shopify. Output in out/.
+# Only these two name the QA API, the one place they exist.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 npm run build

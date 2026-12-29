@@ -1,0 +1,319 @@
+---
+title: Shopify
+---
+
+Connect a merchant's store with your own Shopify app, then read and change it through one endpoint. Adlyfy keeps the store's tokens and renews them: Shopify's access tokens last an hour.
+
+<Callout type="info">
+Shopify is on the QA API for now, `https://qa.api.adlyfy.dev/api/v1`. Every example on this page uses it.
+</Callout>
+
+In Adlyfy a store is an ad account: its `accountId` is the store's address, such as `your-store.myshopify.com`. You list, activate and deactivate it like the accounts of the other platforms.
+
+```
+Your app ──POST /connections──▶ Adlyfy ──authUrl──▶ Your app
+Merchant ──opens authUrl──▶ Shopify: approves your app
+Shopify ──callback──▶ Adlyfy ──redirect──▶ Your app (?connection=success)
+Your app ──POST /ads-accounts/activate──▶ ready
+Your app ──POST /shopify/graphql──▶ orders, products, customers, stock
+```
+
+## 1. Register your Shopify app
+
+Do this once. [Developer apps](/docs/developer-apps#shopify) has the steps: create the app in Shopify's Dev Dashboard, add Adlyfy's redirect URL, then save its client ID and secret in the Adlyfy portal.
+
+## 2. Get the sign-in link
+
+With the user's [access token](/docs/authentication), send the store's address. `redirect` is the page in your app the merchant lands on at the end.
+
+```bash
+curl -X POST "https://qa.api.adlyfy.dev/api/v1/connections" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "platform": "shopify",
+    "shop": "your-store.myshopify.com",
+    "redirect": "https://yourapp.com/connections/done"
+  }'
+```
+
+```json
+{ "authUrl": "https://your-store.myshopify.com/admin/oauth/authorize?client_id=...&redirect_uri=...&state=..." }
+```
+
+`shop` is the `.myshopify.com` address in lower case, not the store's own domain. Merchants find it in their Shopify admin under **Settings**, **Domains**.
+
+<Callout type="warn">
+Open `authUrl` only for the signed-in user you made it for. When the store already has your app, Shopify asks nothing and connects at once, so whoever opens the link connects their store to that user.
+</Callout>
+
+## 3. Handle the return
+
+The merchant approves your app, and the browser comes back to your `redirect` URL with the result:
+
+| Query | Meaning |
+| --- | --- |
+| `?connection=success` | The store is connected |
+| `?connection=failed&reason=...` | The store is not connected; `reason` says why |
+
+| `reason` | What to do |
+| --- | --- |
+| `shopify_store_in_use` | Another of your users holds this store. Disconnect it there first |
+| `shopify_store_mismatch` | The browser came back with another store than `shop`. Send the store's main `.myshopify.com` address |
+| `shopify_grant_refused` | Shopify refused the sign-in: the link was used twice, or the client secret in Adlyfy is wrong |
+| `shopify_bad_request` | The answer was not signed by your app: check the client secret in Adlyfy |
+| `shopify_store_not_allowed` | Your app in Adlyfy is limited to a list of stores, and this one is not on it |
+| `shopify_unreachable` | Shopify did not answer. Start again |
+
+## 4. Activate the store
+
+```bash
+curl -X POST "https://qa.api.adlyfy.dev/api/v1/ads-accounts/activate" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "platform": "shopify", "accountId": "your-store.myshopify.com" }'
+```
+
+An active store counts in your plan like any other active account. One external user holds one store: connecting another store replaces the first, and a store belongs to one external user at a time.
+
+## 5. Call Shopify
+
+`POST /shopify/graphql` sends one request to Shopify's [Admin GraphQL API](https://shopify.dev/docs/api/admin-graphql). It reaches everything your app has permission for.
+
+```bash
+curl -X POST "https://qa.api.adlyfy.dev/api/v1/shopify/graphql" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "adAccountId": "your-store.myshopify.com",
+    "apiVersion": "2026-10",
+    "query": "{ shop { name currencyCode ianaTimezone } }"
+  }'
+```
+
+```json
+{
+  "success": true,
+  "data": {
+    "status": 200,
+    "headers": { "content-type": "application/json; charset=utf-8", "x-request-id": "fc95b110-..." },
+    "body": {
+      "data": { "shop": { "name": "Your Store", "currencyCode": "USD", "ianaTimezone": "America/New_York" } },
+      "extensions": {
+        "cost": {
+          "requestedQueryCost": 1,
+          "actualQueryCost": 1,
+          "throttleStatus": { "maximumAvailable": 2000, "currentlyAvailable": 1999, "restoreRate": 100 }
+        }
+      }
+    }
+  }
+}
+```
+
+| Field | Use |
+| --- | --- |
+| `adAccountId` | The connected, active store |
+| `apiVersion` | Shopify's API version, such as `2026-10` |
+| `query` | One GraphQL query or mutation |
+| `variables` | Its variables, optional |
+
+`data` is Shopify's own answer: its `status`, a few `headers` and its JSON as `body`. Numbers above 9,007,199,254,740,991 lose digits on the way: for a metafield that holds one, read `value` (text) instead of `jsonValue`.
+
+Ready-made requests: [orders and customers](/docs/recipes/shopify-orders), [products and stock](/docs/recipes/shopify-products), [change a store](/docs/recipes/shopify-changes).
+
+## What you can read and change
+
+Your app's scopes decide. You choose them in the Dev Dashboard; a merchant approves them when they connect.
+
+| Data | Read | Change | Scope |
+| --- | --- | --- | --- |
+| Store details | `shop` | | none |
+| Products, variants, collections | `products`, `productVariants`, `collections` | `productCreate`, `productUpdate`, `productVariantsBulkUpdate`, `collectionUpdate` | `read_products`, `write_products` |
+| Stock | `inventoryItems`, `locations` | `inventorySetQuantities`, `inventoryAdjustQuantities` | `read_inventory`, `read_locations`, `write_inventory` |
+| Orders and refunds | `orders`, `order`, `ordersCount` | `orderUpdate`, `orderCancel`, `refundCreate` | `read_orders`, `write_orders` |
+| Abandoned checkouts | `abandonedCheckouts` | | `read_orders` |
+| Customers | `customers`, `customer` | `customerCreate`, `customerUpdate` | `read_customers`, `write_customers` |
+| Discounts | `discountNodes` | `discountCodeBasicCreate`, `discountAutomaticBasicCreate` | `read_discounts`, `write_discounts` |
+| Draft orders | `draftOrders` | `draftOrderCreate`, `draftOrderComplete` | `read_draft_orders`, `write_draft_orders` |
+| Shipping of an order | `order { fulfillmentOrders }` | `fulfillmentCreate` | `read_merchant_managed_fulfillment_orders`, `write_merchant_managed_fulfillment_orders` |
+| Sales reports (ShopifyQL) | `shopifyqlQuery` | | `read_reports` |
+| Files | `files` | `fileCreate` | `read_files`, `write_files` |
+| Sales channels | `publications` | `publishablePublish` | `read_publications`, `write_publications` |
+| Large exports | `bulkOperation` | `bulkOperationRunQuery` | the scope of what you export |
+| Webhooks | `webhookSubscriptions` | `webhookSubscriptionCreate` | the scope of the topic |
+
+Two permissions need Shopify's approval on top of the scope:
+
+- **Orders older than 60 days** need `read_all_orders`.
+- **Customer data** (customers, orders, sales reports) needs protected customer data access, which you request in the Dev Dashboard. Without it Shopify answers `This app is not approved to access the Customer object.`
+
+The full list is in Shopify's [Admin GraphQL reference](https://shopify.dev/docs/api/admin-graphql).
+
+## Errors
+
+Check three places, in this order.
+
+**1. Adlyfy refused the request, or Shopify did not answer.** `success` is `false`, in the usual [envelope](/docs/errors):
+
+| Status | `error.code` | What to do |
+| --- | --- | --- |
+| 400 | `BAD_req` | A field is wrong; `details` says which |
+| 402 | `PLAN_LIMIT` | The plan limit is reached |
+| 404 | `SHOPIFY_NOT_CONNECTED` | This user has no store: connect one |
+| 409 | `SHOPIFY_STORE_NOT_ACTIVE` | Activate the store |
+| 409 | `SHOPIFY_STORE_MISMATCH` | This user is connected to another store |
+| 424 | `SHOPIFY_TOKEN_INVALID` | The merchant removed your app or its access ended: connect again |
+| 502 | `SHOPIFY_UNREACHABLE` | No answer from Shopify. A change may or may not have been applied: read before you repeat it |
+| 503 | `SHOPIFY_TOKEN_UNAVAILABLE` | Nothing was sent. Try again shortly |
+
+**2. Shopify refused the request.** `success` is `true`; `data.status` is not `200`, or `data.body.errors` is filled:
+
+```json
+{
+  "success": true,
+  "data": {
+    "status": 200,
+    "body": {
+      "errors": [
+        {
+          "message": "Access denied for draftOrders field. Required access: `read_draft_orders` access scope...",
+          "path": ["draftOrders"],
+          "extensions": { "code": "ACCESS_DENIED" }
+        }
+      ],
+      "data": null
+    }
+  }
+}
+```
+
+**3. Shopify refused a change.** The mutation's own `userErrors` is filled, and nothing was changed:
+
+```json
+{ "productUpdate": { "userErrors": [{ "field": ["title"], "message": "Title can't be blank" }] } }
+```
+
+Always ask for `userErrors { field message }` in a mutation.
+
+## Rate limits
+
+Shopify gives each store a budget of points for your app. A request costs points by what it asks for, and the budget refills every second:
+
+| Store's plan | Points per second | Budget |
+| --- | --- | --- |
+| Standard | 100 | 2,000 |
+| Advanced | 200 | 4,000 |
+| Shopify Plus | 1,000 | 20,000 |
+
+Every answer shows what is left in `extensions.cost.throttleStatus`. When it is used up, Shopify answers with the error code `THROTTLED` and does nothing: wait a second and send the request again. Adlyfy sends each request once and never repeats it for you.
+
+One request may cost at most 1,000 points and return at most 250 items per list. For whole catalogs or years of orders, use a [large export](/docs/recipes/shopify-products#export-everything).
+
+## API versions
+
+Shopify releases a version every three months (`2026-07`, `2026-10`) and keeps each for a year. A request that names a retired version is answered with the oldest one still supported, so fields can disappear: move to a newer version in time.
+
+## Stores you already signed in
+
+If your service runs Shopify's sign-in itself, hand the store over without asking the merchant again. Send the one-time `code` from Shopify's callback:
+
+```bash
+curl -X POST "https://qa.api.adlyfy.dev/api/v1/shopify/connection" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "shop": "your-store.myshopify.com", "code": "CODE_FROM_SHOPIFY" }'
+```
+
+Or the expiring token pair you hold:
+
+```json
+{
+  "shop": "your-store.myshopify.com",
+  "token": {
+    "accessToken": "shpat_...",
+    "accessTokenExpiresAt": "2026-12-29T16:00:00.000Z",
+    "refreshToken": "shprt_...",
+    "refreshTokenExpiresAt": "2027-03-29T15:00:00.000Z"
+  }
+}
+```
+
+```json
+{
+  "success": true,
+  "data": {
+    "connectionId": "c1a2b3c4-d5e6-4f70-8a90-1b2c3d4e5f60",
+    "shop": "your-store.myshopify.com",
+    "scopes": ["read_orders", "read_products"]
+  }
+}
+```
+
+The store is active at once; step 4 is not needed. The code or pair must come from the same Shopify app you registered in Adlyfy.
+
+<Callout type="warn">
+From then on only Adlyfy renews the pair. Shopify keeps one live pair per store and app: if your service renews it too, one of the two loses access.
+</Callout>
+
+## Check, disconnect or take back
+
+| Call | Use |
+| --- | --- |
+| `GET /shopify/connection` | The user's store, its scopes, and whether the merchant must sign in again |
+| `DELETE /shopify/connection` | Disconnect the store and delete its tokens. Your app stays installed in the store |
+| `POST /shopify/connection/release` | Take the store back: Adlyfy stops renewing and returns the token pair, so you go on without a new sign-in |
+
+```json
+{
+  "success": true,
+  "data": {
+    "connected": true,
+    "connectionId": "c1a2b3c4-d5e6-4f70-8a90-1b2c3d4e5f60",
+    "shop": "your-store.myshopify.com",
+    "isActive": true,
+    "needsReconnect": false,
+    "released": false,
+    "scopes": ["read_orders", "read_products"],
+    "accessTokenExpiresAt": "2026-12-29T20:53:27.108Z",
+    "refreshTokenExpiresAt": "2027-03-29T19:53:28.108Z"
+  }
+}
+```
+
+When `needsReconnect` is `true`, the merchant removed your app or its access ended: run the flow again from step 2.
+
+## Webhooks
+
+Adlyfy does not receive Shopify's webhooks. Subscribe your own address, in the Dev Dashboard or for one store with `webhookSubscriptionCreate`:
+
+```json
+{
+  "adAccountId": "your-store.myshopify.com",
+  "apiVersion": "2026-10",
+  "query": "mutation Subscribe($topic: WebhookSubscriptionTopic!, $input: WebhookSubscriptionInput!) { webhookSubscriptionCreate(topic: $topic, webhookSubscription: $input) { webhookSubscription { id topic uri } userErrors { field message } } }",
+  "variables": {
+    "topic": "ORDERS_CREATE",
+    "input": { "uri": "https://yourapp.com/webhooks/shopify", "format": "JSON" }
+  }
+}
+```
+
+Shopify signs them with your app's client secret, so your service can check them itself.
+
+When Shopify tells you that a merchant removed your app (`app/uninstalled`) or wants the store's data deleted (`shop/redact`), call `DELETE /shopify/connection` for that user. Adlyfy then deletes what it holds for the store.
+
+## Replace the client secret
+
+1. In the Dev Dashboard, generate a new secret. The old one keeps working.
+2. In the Adlyfy portal, open your Shopify app, choose **Replace Credentials** and save the new secret. Merchants stay connected.
+3. Wait eight days, so that every store's token is renewed with the new secret. A store you use is renewed within the hour, an unused one within a week.
+4. Revoke the old secret in the Dev Dashboard.
+
+<Callout type="warn">
+Revoking the old secret earlier disconnects the stores that were not renewed yet. Saving another **client ID** disconnects every store: each merchant must connect again.
+</Callout>
