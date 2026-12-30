@@ -45,7 +45,7 @@ curl -X POST "https://qa.api.adlyfy.dev/api/v1/connections" \
 `shop` is the `.myshopify.com` address in lower case, not the store's own domain. Merchants find it in their Shopify admin under **Settings**, **Domains**.
 
 <Callout type="warn">
-Open `authUrl` only for the signed-in user you made it for. When the store already has your app, Shopify asks nothing and connects at once, so whoever opens the link connects their store to that user.
+Open `authUrl` only for the signed-in user you made it for. When the store already has your app, Shopify asks nothing and connects at once, so whoever opens the link connects their store to that user. If someone could pass the link on, [finish the sign-in yourself](#finish-the-sign-in-yourself).
 </Callout>
 
 ## 3. Handle the return
@@ -56,6 +56,7 @@ The merchant approves your app, and the browser comes back to your `redirect` UR
 | --- | --- |
 | `?connection=success` | The store is connected |
 | `?connection=failed&reason=...` | The store is not connected; `reason` says why |
+| `?connection=code&shop=...&code=...` | Only with `returnCode`: nothing is connected yet, see [below](#finish-the-sign-in-yourself) |
 
 | `reason` | What to do |
 | --- | --- |
@@ -65,6 +66,24 @@ The merchant approves your app, and the browser comes back to your `redirect` UR
 | `shopify_bad_request` | The answer was not signed by your app: check the client secret in Adlyfy |
 | `shopify_store_not_allowed` | Your app in Adlyfy is limited to a list of stores, and this one is not on it |
 | `shopify_unreachable` | Shopify did not answer. Start again |
+
+### Finish the sign-in yourself
+
+Add `"returnCode": true` to the request of step 2 when you want to be sure that the browser that comes back is the one that started. Adlyfy then checks Shopify's answer, connects nothing, and gives your `redirect` URL the store and Shopify's one-time code.
+
+1. Before you open `authUrl`, put a random value in a cookie of the user's browser and in your `redirect` URL, such as `https://yourapp.com/connections/done?state=RANDOM`.
+2. When the browser comes back, compare the two. If they differ, stop: someone else started this sign-in.
+3. Send the store and the code from your server. The store is connected and active at once, so skip step 4.
+
+```bash
+curl -X POST "https://qa.api.adlyfy.dev/api/v1/shopify/connection" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "shop": "your-store.myshopify.com", "code": "CODE" }'
+```
+
+The code works once and only for a short time. Keep it out of your logs.
 
 ## 4. Activate the store
 

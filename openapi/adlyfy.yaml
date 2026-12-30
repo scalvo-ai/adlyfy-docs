@@ -16528,6 +16528,14 @@ components:
             address, in lower case.
           examples:
             - your-store.myshopify.com
+        returnCode:
+          type: boolean
+          description: Shopify only. With true, your redirect gets connection=code
+            with shop and Shopify's one-time code, and nothing is connected yet.
+            Check that this browser started the sign-in, then send both to POST
+            /shopify/connection.
+          examples:
+            - true
         redirect:
           type: string
           description: Frontend URL the provider OAuth callback should redirect the
