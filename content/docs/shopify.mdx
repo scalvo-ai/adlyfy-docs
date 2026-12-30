@@ -170,6 +170,7 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 | `POST /shopify/orders/{id}/open` | Take an order out of the archive |
 | `GET /shopify/orders/{id}/fulfillment-orders` | What of an order is still to be sent, and from where |
 | `POST /shopify/fulfillments` | Mark items as sent |
+| `GET /shopify/abandoned-checkouts` | List abandoned checkouts |
 | `GET /shopify/orders/{id}/transactions` | The payments of an order |
 | `POST /shopify/orders/{id}/refunds` | Refund an order |
 | `POST /shopify/orders/{id}/capture` | Capture an authorised payment |
@@ -193,6 +194,7 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 | `GET /shopify/customers/{id}` | One customer |
 | `POST /shopify/customers` | Create a customer |
 | `PATCH /shopify/customers/{id}` | Change a customer |
+| `GET /shopify/segments` | List customer segments |
 
 ### Products
 
@@ -207,6 +209,7 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 | `POST /shopify/products/{id}/variants` | Add variants |
 | `PATCH /shopify/products/{id}/variants` | Change variants: prices and stock settings |
 | `POST /shopify/products/{id}/variants/delete` | Delete variants |
+| `GET /shopify/variants` | List variants across all products |
 
 ### Collections
 
@@ -282,6 +285,7 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 | `POST /shopify/billing/subscriptions/{id}/cancel` | Cancel the app's subscription |
 | `POST /shopify/billing/one-time-charges` | Ask the merchant to pay once |
 | `POST /shopify/billing/usage-records` | Charge for usage |
+| `POST /shopify/billing/usage-cap` | Change the cap on usage charges |
 
 ### Reports
 
@@ -295,6 +299,7 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 |---|---|
 | `GET /shopify/webhooks` | List the app's webhook subscriptions in the store |
 | `POST /shopify/webhooks` | Subscribe to a store event |
+| `PATCH /shopify/webhooks/{id}` | Change a webhook subscription |
 | `DELETE /shopify/webhooks/{id}` | Remove a webhook subscription |
 
 ### Bulk export
@@ -303,6 +308,7 @@ curl "https://qa.api.adlyfy.dev/api/v1/shopify/orders?adAccountId=your-store.mys
 |---|---|
 | `POST /shopify/bulk-operations` | Export a large amount of data |
 | `GET /shopify/bulk-operations/{id}` | State and result of an export |
+| `POST /shopify/bulk-operations/{id}/cancel` | Stop a running export |
 {/* typed-routes: end */}
 
 ## What you can read and change
