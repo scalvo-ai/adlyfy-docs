@@ -97,6 +97,32 @@ curl -X POST "https://qa.api.adlyfy.dev/api/v1/ads-accounts/activate" \
 
 An active store counts in your plan like any other active account. One external user holds one store: connecting another store replaces the first, and a store belongs to one external user at a time.
 
+## Installs that start at Shopify
+
+A Shopify app has one **App URL**. Shopify opens it after an install in the App Store, and each time a merchant clicks your app in their admin, whichever of your environments they came from. Point it at your product directly, or let Adlyfy take it and send each merchant to the right place.
+
+1. In the Adlyfy portal, open your Shopify app, press **Replace Credentials** and set **Install link**: the page of your product that takes over.
+2. Copy the **App URL** shown on the same page into a new version of your app in the Dev Dashboard, and release it.
+
+Adlyfy checks Shopify's signature and passes the merchant on to your install link with Shopify's query unchanged (`shop`, `hmac`, `host`, `timestamp`). Nothing is connected yet: check `hmac` with your client secret, sign the merchant in to your product, then go on with [step 2](#2-get-the-sign-in-link).
+
+### Send a merchant back to another address
+
+To bring a merchant back to a test environment, or to any page other than the install link, send them to Shopify through Adlyfy with a signed note:
+
+```js
+const payload = Buffer.from(JSON.stringify({
+  to: "https://staging.yourapp.com/shopify/start",  // where the merchant comes back
+  next: "https://apps.shopify.com/your-app",        // the Shopify page to open now
+  exp: Math.floor(Date.now() / 1000) + 15 * 60,     // Unix seconds
+})).toString("base64url")
+const signature = createHmac("sha256", SHOPIFY_CLIENT_SECRET).update(payload).digest("base64url")
+
+redirect(`${APP_URL}/start?note=${payload}.${signature}`)
+```
+
+`APP_URL` is the one from the portal. Adlyfy keeps the note in the merchant's browser until Shopify opens the app, uses it once, and then sends them to `to` instead of the install link. `to` is an `https` address without a query; `http://localhost` works too.
+
 ## 5. Call Shopify
 
 Two ways, on the same connection:

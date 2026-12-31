@@ -68,7 +68,7 @@ Adlyfy asks for the `adwords` scope plus the user's basic profile and email.
 1. In Shopify's [Dev Dashboard](https://dev.shopify.com/dashboard), create an app, or open the one you have.
 2. Create a version of the app and set:
    - **Scopes**: what your product reads and changes, such as `read_products,read_orders`. See [what each scope opens](/docs/shopify#what-you-can-read-and-change).
-   - **App URL**: the page of your product that opens when a merchant clicks your app in Shopify.
+   - **App URL**: the page of your product that opens when a merchant installs your app or clicks it in Shopify. With more than one environment, let [Adlyfy take it](/docs/shopify#installs-that-start-at-shopify).
    - **Allowed redirection URL(s)**: the Shopify redirect URI.
    - **Use legacy install flow**: off.
 3. Click **Release**.
@@ -79,6 +79,7 @@ Adlyfy asks for the `adwords` scope plus the user's basic profile and email.
 | --- | --- | --- |
 | Client ID | Settings, Credentials | Yes |
 | Client secret | Settings, Credentials | Yes |
+| Install link | Your own page for [installs that start at Shopify](/docs/shopify#installs-that-start-at-shopify) | No |
 
 Adlyfy asks for the scopes of the app's released version. When you release a version with more scopes, merchants approve them the next time they open your app or connect.
 
