@@ -46,13 +46,31 @@ export const source = loader(
   },
 );
 
+// A page's own operation and the shared schemas it uses. The whole spec on every API page took
+// llms-full.txt past GitHub's 100 MB file limit.
+function operationOf(document: any, operations: { path: string; method: string }[]) {
+  const paths: Record<string, Record<string, unknown>> = {};
+  for (const { path, method } of operations) (paths[path] ??= {})[method] = document.paths?.[path]?.[method];
+  const schemas: Record<string, unknown> = {};
+  const collect = (value: unknown) => {
+    for (const [, name] of (JSON.stringify(value) ?? '').matchAll(/"#\/components\/schemas\/([^"]+)"/g)) {
+      if (name in schemas) continue;
+      schemas[name] = document.components?.schemas?.[name];
+      collect(schemas[name]);
+    }
+  };
+  collect(paths);
+  return Object.keys(schemas).length ? { paths, components: { schemas } } : { paths };
+}
+
 export const docsLlms = llms(source, {
   renderPage: async (page) => {
     if (page.type === 'openapi') {
+      const { operations = [] } = page.data.getOpenAPIPageProps();
       return `# ${page.data.title} (${page.url})
 
 \`\`\`json
-${JSON.stringify(page.data.getSchema().bundled, null, 2)}
+${JSON.stringify(operationOf(page.data.getSchema().bundled, operations), null, 2)}
 \`\`\``;
     }
 
