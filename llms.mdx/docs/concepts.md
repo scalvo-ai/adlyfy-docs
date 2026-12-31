@@ -1,11 +1,11 @@
 # Concepts (/docs/concepts)
 
-Adlyfy sits between your product and the ad platforms. Five objects make up everything you do with it.
+Adlyfy sits between your product and the platforms. Five objects make up everything you do with it.
 
 ```
 Tenant (your organization)
  ├── API key
- ├── Developer apps (Meta, Google Ads, TikTok)
+ ├── Developer apps (Meta, Google Ads, TikTok, Shopify)
  └── External users (your customers)
       └── Connections (one per platform)
            └── Ad accounts (discovered, then activated)
@@ -21,7 +21,7 @@ One key per tenant, sent as the `x-api-key` header on every call. It identifies 
 
 ## Developer apps [#developer-apps]
 
-Adlyfy is bring-your-own-app. You register your own Meta, Google Ads and TikTok developer apps, and Adlyfy runs OAuth with them. Your end users see your app's name on the platform's consent screen. See [Developer apps](/docs/developer-apps).
+Adlyfy is bring-your-own-app. You register your own Meta, Google Ads, TikTok and Shopify developer apps, and Adlyfy runs OAuth with them. Your end users see your app's name on the platform's consent screen. See [Developer apps](/docs/developer-apps).
 
 ## External user [#external-user]
 
@@ -33,4 +33,4 @@ The link between one external user and one platform, created when that user fini
 
 ## Ad account [#ad-account]
 
-The ad accounts a connection can reach are discovered after consent. An account must be **activated** before Adlyfy returns its data or acts on it. Plans limit how many accounts can be active per platform. See [Errors and limits](/docs/errors).
+The ad accounts a connection can reach are discovered after consent. For Shopify the account is the store, one per connection. An account must be **activated** before Adlyfy returns its data or acts on it. Plans limit how many accounts can be active per platform. See [Errors and limits](/docs/errors).

@@ -21,7 +21,7 @@ Video: coming soon.
 
 ### Step 2: Register your app [#step-2-register-your-app]
 
-Register your platform app (Meta, Google Ads or TikTok) in the portal, as described in [Developer apps](/docs/developer-apps). Adlyfy is **bring-your-own-app**: you supply your own platform developer-app credentials, and Adlyfy uses them to run OAuth for you.
+Register your platform app (Meta, Google Ads, TikTok or Shopify) in the portal, as described in [Developer apps](/docs/developer-apps). Adlyfy is **bring-your-own-app**: you supply your own platform developer-app credentials, and Adlyfy uses them to run OAuth for you.
 
 Video: coming soon.
 

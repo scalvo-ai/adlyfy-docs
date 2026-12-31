@@ -28,12 +28,13 @@ Branch on `statusCode` and `error.code`. Show `error.message` to people; `error.
 | 403 | `FORBIDDEN` | The ad account is not active or not owned by this external user |
 | 404 | `NOT_FOUND` | The ID does not exist for this external user |
 | 409 | `CONFLICT` | The record already exists |
+| 424 | `SHOPIFY_TOKEN_INVALID` | The merchant must connect the store again; see [Shopify errors](/docs/shopify#errors) |
 | 429 | Too many requests | Wait and retry with backoff |
 | 500, 502, 503 | `INTERNAL_ERROR`, `BAD_GATEWAY`, `SERVICE_UNAVAILABLE` | Retry later; platform errors are passed through in `message` |
 
 ## Plan limits [#plan-limits]
 
-On the Free plan, one ad account can be active per platform: Meta, Google Ads and TikTok each have their own slot. Activating a second account on the same platform returns `402`:
+On the Free plan, one ad account can be active per platform: Meta, Google Ads, TikTok and Shopify each have their own slot. Activating a second account on the same platform returns `402`:
 
 ```json
 {

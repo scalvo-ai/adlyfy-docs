@@ -24,6 +24,19 @@ curl "https://api.adlyfy.dev/api/v1/meta/campaigns?adAccountId=act_1234567890&li
   -H "Authorization: Bearer ACCESS_TOKEN"
 ```
 
+## Shopify: cursors in the query [#shopify-cursors-in-the-query]
+
+Ask for `pageInfo` in your GraphQL query and send `endCursor` back as `after`, while `hasNextPage` is `true`. A page holds at most 250 items.
+
+```graphql
+query Products($after: String) {
+  products(first: 50, after: $after) {
+    nodes { id title }
+    pageInfo { hasNextPage endCursor }
+  }
+}
+```
+
 ## TikTok: pages [#tiktok-pages]
 
 Responses carry `page_info`:

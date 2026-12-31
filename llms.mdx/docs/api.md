@@ -1,6 +1,6 @@
 # API reference (/docs/api)
 
-Each endpoint has its own page, grouped in the sidebar by area: authorization, ads platform connections, Meta, Google and TikTok.
+Each endpoint has its own page, grouped in the sidebar by area: authorization, ads platform connections, Meta, Google, TikTok and Shopify (one group for each kind of data).
 
 Start with [Create New External User Token](/docs/api/authorization/AuthController_generateToken), the call that every other request depends on.
 

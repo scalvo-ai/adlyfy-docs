@@ -1,6 +1,6 @@
 # Introduction (/docs)
 
-Adlyfy is one API in front of Meta, Google Ads and TikTok. Your app sends every request to the Adlyfy gateway, and the gateway holds the platform connections, refreshes the tokens and returns one response shape for all three.
+Adlyfy is one API in front of Meta, Google Ads, TikTok and Shopify. Your app sends every request to the Adlyfy gateway, and the gateway holds the platform connections, refreshes the tokens and returns one response shape for all of them.
 
 ```text
 Your app
@@ -10,7 +10,8 @@ Adlyfy gateway  ·  https://api.adlyfy.dev/api/v1
   │  auth and API keys · token storage and refresh · rate limiting · response normalization
   ├──▶ Meta
   ├──▶ Google Ads
-  └──▶ TikTok
+  ├──▶ TikTok
+  └──▶ Shopify
 ```
 
 Every endpoint path in this documentation is relative to `https://api.adlyfy.dev/api/v1`.

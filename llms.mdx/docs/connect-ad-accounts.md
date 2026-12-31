@@ -4,7 +4,7 @@ Your users connect their own ad accounts through the platform's consent screen. 
 
 ```
 Your app ──POST /connections──▶ Adlyfy ──authUrl──▶ Your app
-User ──opens authUrl──▶ Meta / Google / TikTok consent
+User ──opens authUrl──▶ Meta / Google / TikTok / Shopify consent
 Platform ──callback──▶ Adlyfy ──redirect──▶ Your app (?connection=success)
 Your app ──GET /connections──▶ ad accounts ──POST /ads-accounts/activate──▶ ready
 ```
@@ -25,7 +25,7 @@ curl -X POST "https://api.adlyfy.dev/api/v1/connections" \
 { "authUrl": "https://www.facebook.com/v19.0/dialog/oauth?client_id=...&state=..." }
 ```
 
-`platform` is `meta`, `google` or `tiktok`.
+`platform` is `meta`, `google`, `tiktok` or `shopify`. For Shopify also send the store as `shop`; see [Shopify](/docs/shopify).
 
 ## 2. Send the user to the consent screen [#2-send-the-user-to-the-consent-screen]
 
